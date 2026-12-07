@@ -1,7 +1,6 @@
 const get = id => document.getElementById(id);
 const form = get('filter-form');
 const filters = get('filters');
-const media = matchMedia('(prefers-color-scheme: dark)');
 const wide = matchMedia('(min-width: 769px)');
 const timeLabels = {morning:'上午', afternoon:'下午', evening:'晚上'};
 const periods = {morning:['00:00','12:00'], afternoon:['12:00','18:00'], evening:['18:00','24:00']};
@@ -24,14 +23,13 @@ const el = (tag, text, className) => {
   return node;
 };
 function theme() {
-  const mode = localStorage.getItem('expo-theme') || (media.matches ? 'dark' : 'light');
+  const mode = localStorage.getItem('expo-color-mode') === 'light' ? 'light' : 'dark';
   document.documentElement.dataset.theme = mode;
   get('theme').textContent = t(mode === 'dark' ? '切換亮色' : '切換深色');
 }
 theme();
-media.addEventListener('change',theme);
 get('theme').onclick = () => {
-  localStorage.setItem('expo-theme',document.documentElement.dataset.theme === 'dark' ? 'light':'dark');
+  localStorage.setItem('expo-color-mode',document.documentElement.dataset.theme === 'dark' ? 'light':'dark');
   theme();
 };
 const textSizes = [['normal','標準'],['large','大'],['xl','特大']];

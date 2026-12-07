@@ -8,14 +8,9 @@
 <div class="hero-copy">
 <p class="hero-scope">台灣與海外展覽</p>
 <h1 id="browse-title">你想找哪一類展覽？</h1>
+<p class="hero-description">選一個主題，探索即將登場的展覽。</p>
+<a class="hero-browse" href="#exhibition-list">瀏覽展覽列表</a>
 </div>
-<form id="expo-search" class="expo-search" role="search" aria-label="展覽搜尋">
-<label for="query">搜尋展覽</label>
-<div class="expo-search-row">
-<input id="query" type="search" placeholder="輸入展名、主題、國家、城市或場館" enterkeyhint="search">
-<button class="primary" type="submit">搜尋</button>
-</div>
-</form>
 <div class="hero-topics" role="group" aria-label="依主題探索">
 <button class="hero-topic" type="button" data-hero-topic="輔具"><span class="topic-icon icon-mobility" aria-hidden="true"><i></i></span><strong>輔具</strong><span class="topic-description">行動、復健與無障礙生活</span></button>
 <button class="hero-topic" type="button" data-hero-topic="長照"><span class="topic-icon icon-care" aria-hidden="true"><i></i></span><strong>長照</strong><span class="topic-description">高齡福祉與照護服務</span></button>
@@ -24,6 +19,13 @@
 </div>
 </section>
 <div id="exhibition-list" class="exhibition-library">
+<form id="expo-search" class="expo-search" role="search" aria-label="展覽搜尋">
+<label for="query">搜尋展覽</label>
+<div class="expo-search-row">
+<input id="query" type="search" placeholder="輸入展名、主題、國家、城市或場館" enterkeyhint="search">
+<button class="primary" type="submit">搜尋</button>
+</div>
+</form>
 <div class="layout"><details id="filters"><summary>條件篩選</summary><form id="filter-form">
 <fieldset><legend>地區</legend>
 <label>洲別<select name="continent"><option value="">所有洲別</option></select></label>
