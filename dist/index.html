@@ -3,7 +3,22 @@
 <title>展覽索引｜台灣與海外展覽</title><link rel="stylesheet" href="style.css"><script defer src="i18n.js"></script><script defer src="app.js"></script>
 <header><nav aria-label="主導覽"><a class="brand" href="#">展覽索引</a><div class="tools"><a href="#my-expos" id="my-expos-link">我的展覽</a><a href="#help">幫助中心</a><button id="language" type="button" lang="en">English</button><button id="size" type="button">Aa</button><button id="theme" type="button">切換深淺模式</button></div></nav></header>
 <main>
-<section id="browse"><div class="intro"><h1>找一場值得去的展。</h1><p>台灣與海外的輔具、長照、遠距醫療及智慧醫療展覽。</p></div>
+<section id="browse">
+<section class="browse-hero" aria-labelledby="browse-title">
+<div class="hero-copy">
+<p class="hero-scope">台灣與海外展覽</p>
+<h1 id="browse-title">你想找哪一類展覽？</h1>
+<p class="hero-description">選一個主題，探索即將登場的展覽。</p>
+<a class="hero-browse" href="#exhibition-list">瀏覽展覽列表</a>
+</div>
+<div class="hero-topics" role="group" aria-label="依主題探索">
+<button class="hero-topic" type="button" data-hero-topic="輔具"><span class="topic-icon icon-mobility" aria-hidden="true"><i></i></span><strong>輔具</strong><span class="topic-description">行動、復健與無障礙生活</span></button>
+<button class="hero-topic" type="button" data-hero-topic="長照"><span class="topic-icon icon-care" aria-hidden="true"><i></i></span><strong>長照</strong><span class="topic-description">高齡福祉與照護服務</span></button>
+<button class="hero-topic" type="button" data-hero-topic="遠距醫療"><span class="topic-icon icon-remote" aria-hidden="true"><i></i></span><strong>遠距醫療</strong><span class="topic-description">遠端診療與居家監測</span></button>
+<button class="hero-topic" type="button" data-hero-topic="智慧醫療"><span class="topic-icon icon-smart" aria-hidden="true"><i></i></span><strong>智慧醫療</strong><span class="topic-description">數位健康與醫療科技</span></button>
+</div>
+</section>
+<div id="exhibition-list" class="exhibition-library">
 <form id="expo-search" class="expo-search" role="search" aria-label="展覽搜尋">
 <label for="query">搜尋展覽</label>
 <div class="expo-search-row">
@@ -21,7 +36,7 @@
 <fieldset><legend>開放時段</legend><label><input type="checkbox" data-select-all="time" aria-label="全選開放時段"> 全選</label><label><input type="checkbox" name="time" value="morning"> 上午</label><label><input type="checkbox" name="time" value="afternoon"> 下午</label><label><input type="checkbox" name="time" value="evening"> 晚上</label></fieldset>
 <fieldset><legend>展覽主題</legend><label><input type="checkbox" data-select-all="topic" aria-label="全選展覽主題"> 全選</label><label><input type="checkbox" name="topic" value="輔具"> 輔具</label><label><input type="checkbox" name="topic" value="長照"> 長照</label><label><input type="checkbox" name="topic" value="遠距醫療"> 遠距醫療</label><label><input type="checkbox" name="topic" value="智慧醫療"> 智慧醫療</label></fieldset>
 <div class="actions"><button class="primary">套用篩選</button><button type="reset">清除篩選</button></div></form></details>
-<section aria-labelledby="results-title"><div class="result-head"><h2 id="results-title" tabindex="-1">近期展覽</h2><span id="count" role="status"></span></div><div id="chips" class="chips"></div><div id="events">載入展覽資訊中…</div></section></div></section>
+<section aria-labelledby="results-title"><div class="result-head"><h2 id="results-title" tabindex="-1">近期展覽</h2><span id="count" role="status"></span></div><div id="chips" class="chips"></div><div id="events">載入展覽資訊中…</div></section></div></div></section>
 <section id="my-expos" hidden>
 <div class="intro"><a href="#">返回展覽列表</a><h1 id="my-expos-title" tabindex="-1">我的展覽</h1><p id="my-expos-count" role="status"></p></div>
 <div class="calendar-view-buttons" role="group" aria-label="展覽顯示方式">

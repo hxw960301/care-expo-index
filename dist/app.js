@@ -156,6 +156,21 @@ function applyFilters() {
   }
   return true;
 }
+function selectTopic(topic) {
+  for (const field of form.elements.topic) field.checked = field.value === topic;
+  return applyFilters();
+}
+function showExhibitionResults() {
+  const title = get('results-title');
+  title.focus({preventScroll:true});
+  title.scrollIntoView({block:'start'});
+}
+for (const button of document.querySelectorAll('[data-hero-topic]')) {
+  button.onclick = () => {
+    if (selectTopic(button.dataset.heroTopic)) showExhibitionResults();
+    else form.reportValidity();
+  };
+}
 function matches(event, query) {
   const fields = [event.name,event.venue,event.city,event.country,event.continent,...event.topics];
   const searchable = [...fields,...fields.map(value => english[value] || value),englishEventNames[event.id]].join(' ').toLowerCase();
@@ -452,8 +467,7 @@ function card(event, myExpos = false) {
       tag.type = 'button';
       tag.setAttribute('aria-label',localized('依'+topic+'篩選展覽','Filter by '+t(topic)));
       tag.onclick = () => {
-        for (const field of form.elements.topic) field.checked = field.value === topic;
-        if (applyFilters()) get('results-title').focus();
+        if (selectTopic(topic)) get('results-title').focus();
       };
     }
     tags.append(tag);
