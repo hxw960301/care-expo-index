@@ -30,100 +30,69 @@ html{scrollbar-gutter:stable}
 @media(max-width:42rem){.calendar-days .calendar-day,.calendar-blank{min-height:3.15rem}.calendar-days .calendar-day{align-items:center;text-align:center;padding:.22rem .05rem}.calendar-event-name{display:none}.calendar-event-count{display:inline-block}.calendar-toolbar h2{font-size:1.2rem}}
 #my-expos-list{margin-top:1.1rem}
 .browse-hero {
-  --hero-muted: #bcbcbc;
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .96fr);
-  align-items: center;
-  gap: clamp(1.8rem, 5vw, 5rem);
-  min-height: clamp(31rem, 76svh, 46rem);
-  padding: clamp(1.5rem, 5.5vw, 5rem);
-  margin-block: 1rem clamp(1.8rem, 5vw, 4rem);
-  overflow: hidden;
-  border: 1px solid #353535;
-  border-radius: 1.25rem;
-  color: #fafafa;
-  background: radial-gradient(ellipse at 85% 12%, #303030, transparent 55%), #101010;
+  gap: clamp(.9rem, 2vw, 1.45rem);
+  padding-block: clamp(1.5rem, 5vw, 3.7rem) clamp(1.1rem, 3vw, 2.1rem);
 }
 .hero-copy, .hero-topics {min-width: 0}
-.hero-scope, .hero-description {margin: 0; color: var(--hero-muted)}
-.hero-scope {font-size: .95rem; letter-spacing: .08em}
+.hero-scope {margin: 0; color: var(--muted); font-size: .92rem; letter-spacing: .06em}
 .hero-copy h1 {
-  max-inline-size: 9em;
-  margin-block: .55rem 1rem;
-  font-size: clamp(2.45rem, 6.1vw, 5.7rem);
-  line-height: 1.05;
-  letter-spacing: -.045em;
+  margin: .3rem 0 0;
+  font-size: clamp(2.1rem, 6vw, 4.65rem);
+  line-height: 1.14;
+  letter-spacing: -.04em;
   text-wrap: balance;
 }
-html[lang="en"] .hero-copy h1 {max-inline-size: 12ch; font-size: clamp(2.25rem, 5.7vw, 5.2rem)}
-.hero-description {max-inline-size: 28ch; font-size: 1.05rem}
-.hero-browse {
-  display: inline-flex;
-  align-items: center;
-  margin-top: 1.7rem;
-  padding: .65rem 1rem;
-  border: 1px solid #eaeaea;
-  border-radius: .35rem;
-  background: #f5f5f5;
-  color: #151515;
-  font-weight: 750;
-  text-decoration: none;
-}
-.hero-browse:hover {background: #dcdcdc}
-.hero-topics {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem}
+.browse-hero .expo-search {margin: 0; padding: 0; background: transparent; border: 0}
+.browse-hero .expo-search>label {font-size: .95rem}
+.browse-hero .expo-search-row input {padding-inline: .85rem; min-height: 3.1rem}
+.hero-topics {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem}
 .hero-topics .hero-topic {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: .42rem;
-  min-height: 9.25rem;
-  padding: clamp(.7rem, 2vw, 1.2rem);
-  border: 1px solid #555;
-  border-radius: .75rem;
-  color: #fafafa;
-  background: #ffffff0d;
+  display: grid;
+  grid-template: "icon title" auto "icon description" auto / auto minmax(0,1fr);
+  align-content: center;
+  align-items: center;
+  gap: .15rem .55rem;
+  min-height: 4.6rem;
+  padding: .6rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  color: var(--text);
+  background: var(--bg);
   text-align: start;
   line-height: 1.35;
-  transition: background .18s, border-color .18s, transform .18s;
+  transition: background .15s, border-color .15s;
 }
-.hero-topics .hero-topic:hover {border-color: #eaeaea; background: #ffffff1c; transform: translateY(-2px)}
-.browse-hero :focus-visible {outline: 2px solid #fff; outline-offset: 3px}
-.hero-topic strong {font-size: 1.12rem; overflow-wrap: anywhere}
-.topic-description {font-size: .875rem; color: var(--hero-muted); overflow-wrap: anywhere}
+.hero-topics .hero-topic:hover {border-color: var(--muted); background: var(--panel)}
+.hero-topic strong {grid-area: title; font-size: 1rem; overflow-wrap: anywhere}
+.topic-description {grid-area: description; font-size: .82rem; color: var(--muted); overflow-wrap: anywhere}
 .topic-icon {
+  grid-area: icon;
   position: relative;
   display: block;
-  width: 2.45rem;
-  height: 2.45rem;
-  flex: 0 0 2.45rem;
-  margin-bottom: .24rem;
-  color: #f5f5f5;
+  width: 1.95rem;
+  height: 1.95rem;
 }
 .topic-icon::before,.topic-icon::after,.topic-icon i {position: absolute}
 .topic-icon::before,.topic-icon::after {content: ""}
 .icon-mobility::before {inset: 37% 36% 4% 5%; border: 2px solid; border-radius: 50%; border-top-color: transparent; transform: rotate(-25deg)}
-.icon-mobility::after {inset: 3% 43% auto auto; width: .33rem; height: .33rem; border: 2px solid; border-radius: 50%}
+.icon-mobility::after {inset: 3% 43% auto auto; width: .27rem; height: .27rem; border: 2px solid; border-radius: 50%}
 .icon-mobility i {inset: 32% 10% 26% 42%; border-left: 2px solid; border-bottom: 2px solid; border-radius: 0 0 0 .3rem; transform: skew(14deg)}
-.icon-care::before {content: "♡"; font: 2.55rem/.9 system-ui; inset: 0 auto auto 0}
+.icon-care::before {content: "♡"; font: 1.98rem/.9 system-ui; inset: 0 auto auto 0}
 .icon-remote::before {inset: 10% 2% 27%; border: 2px solid; border-radius: .22rem}
 .icon-remote::after {inset: 76% 30% auto; border-top: 2px solid}
 .icon-remote i {inset: 25% 37% 42%; background: linear-gradient(currentColor,currentColor) center/72% 2px no-repeat, linear-gradient(currentColor,currentColor) center/2px 72% no-repeat}
-.icon-smart::before {inset: 17%; border: 2px solid; border-radius: .32rem; box-shadow: 0 0 0 .22rem #fff2}
+.icon-smart::before {inset: 17%; border: 2px solid; border-radius: .32rem}
 .icon-smart::after {inset: 37%; border: 2px solid; border-radius: 50%}
 .icon-smart i {inset: 2% 43%; border-block: 2px solid}
-.exhibition-library {scroll-margin-top: 1rem}
-#results-title {scroll-margin-top: 1rem}
+.exhibition-library, #results-title {scroll-margin-top: 1rem}
 @media (max-width: 54rem) {
-  .browse-hero {grid-template-columns: minmax(0, 1fr); gap: 1.5rem; min-height: auto}
-  .hero-copy h1, html[lang="en"] .hero-copy h1 {max-inline-size: 16ch}
+  .hero-topics {grid-template-columns: repeat(2,minmax(0,1fr))}
 }
 @media (max-width: 26rem) {
-  .browse-hero {padding: 1rem; border-radius: .85rem}
-  .hero-topics {gap: .5rem}
-  .hero-topics .hero-topic {min-height: 8rem; padding: .65rem}
+  .hero-topics .hero-topic {padding: .45rem .5rem; gap: .12rem .35rem}
+  .topic-icon {width: 1.7rem; height: 1.7rem}
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-topics .hero-topic {transition: none}
-  .hero-topics .hero-topic:hover {transform: none}
 }

@@ -163,7 +163,8 @@ function selectTopic(topic) {
 function showExhibitionResults() {
   const title = get('results-title');
   title.focus({preventScroll:true});
-  title.scrollIntoView({block:'start'});
+  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+  title.scrollIntoView({block:'start',behavior});
 }
 for (const button of document.querySelectorAll('[data-hero-topic]')) {
   button.onclick = () => {

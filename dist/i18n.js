@@ -1,8 +1,6 @@
 const english = {
   "台灣與海外展覽": "Exhibitions in Taiwan and worldwide",
   "你想找哪一類展覽？": "What kind of exhibition are you looking for?",
-  "選一個主題，探索即將登場的展覽。": "Pick a topic to explore upcoming exhibitions.",
-  "瀏覽展覽列表": "Browse exhibitions",
   "依主題探索": "Explore by topic",
   "行動、復健與無障礙生活": "Mobility, rehabilitation and accessible living",
   "高齡福祉與照護服務": "Older adults’ wellbeing and care services",
