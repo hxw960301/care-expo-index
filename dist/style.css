@@ -102,16 +102,14 @@ html[lang="en"] .hero-copy h1 {max-inline-size: 12ch; font-size: clamp(2.25rem, 
 }
 .topic-icon::before,.topic-icon::after,.topic-icon i {position: absolute}
 .topic-icon::before,.topic-icon::after {content: ""}
-.icon-mobility::before {inset: 37% 36% 4% 5%; border: 2px solid; border-radius: 50%; border-top-color: transparent; transform: rotate(-25deg)}
-.icon-mobility::after {inset: 3% 43% auto auto; width: .33rem; height: .33rem; border: 2px solid; border-radius: 50%}
-.icon-mobility i {inset: 32% 10% 26% 42%; border-left: 2px solid; border-bottom: 2px solid; border-radius: 0 0 0 .3rem; transform: skew(14deg)}
-.icon-care::before {content: "♡"; font: 2.55rem/.9 system-ui; inset: 0 auto auto 0}
-.icon-remote::before {inset: 10% 2% 27%; border: 2px solid; border-radius: .22rem}
-.icon-remote::after {inset: 76% 30% auto; border-top: 2px solid}
-.icon-remote i {inset: 25% 37% 42%; background: linear-gradient(currentColor,currentColor) center/72% 2px no-repeat, linear-gradient(currentColor,currentColor) center/2px 72% no-repeat}
-.icon-smart::before {inset: 17%; border: 2px solid; border-radius: .32rem; box-shadow: 0 0 0 .22rem #fff2}
-.icon-smart::after {inset: 37%; border: 2px solid; border-radius: 50%}
-.icon-smart i {inset: 2% 43%; border-block: 2px solid}
+.icon-booth::before {inset: 12% 4% 60%; border: 2px solid; border-radius: .25rem; transform: perspective(1.4rem) rotateX(22deg)}
+.icon-booth::after {inset: 42% 12% 10%; border: 2px solid; border-top: 0; border-radius: 0 0 .2rem .2rem}
+.icon-booth i {inset: 58% 42% 10%; border: 2px solid; border-bottom: 0}
+.icon-ticket::before {inset: 21% 3%; border: 2px solid; border-radius: .3rem; transform: rotate(-12deg)}
+.icon-ticket::after {inset: 26% 31% 27% auto; border-left: 2px dashed; transform: rotate(-12deg)}
+.hero-topics .hero-topic[aria-pressed=true] {border-color: #eaeaea; background: #ffffff1c}
+.audience-context:not([hidden]) {display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;padding:.65rem 0 1rem}
+.event-body .entry-note {margin-top:.35rem}
 .exhibition-library {scroll-margin-top: 1rem}
 #results-title {scroll-margin-top: 1rem}
 @media (max-width: 54rem) {

@@ -7,9 +7,44 @@ const periods = {morning:['00:00','12:00'], afternoon:['12:00','18:00'], evening
 const locationFields = ['continent','country','city'];
 const continentOrder = ['亞洲','美洲','歐洲','非洲','大洋洲'];
 const careQueries = new Set(['照顧','照顧展','照顧展覽','照護','照護展','照護展覽','照料','照料展','長期照顧','長期照顧展','長期照護','長期照護展','高齡照護展','高齡福祉展','長照展','長照展覽']);
+const entryLinks = {
+  atlife: {
+    exhibitor: 'https://www.chanchao.com.tw/ATLife/exhibitor.asp',
+    visitor: 'https://www.chanchao.com.tw/ATLife/visitor.asp'
+  },
+  'medical-thailand': {
+    exhibitor: 'https://www.medicalfair-thailand.com/booth-enquiry/',
+    visitor: 'https://www.medicalfair-thailand.com/why-visit/'
+  },
+  himss: {
+    exhibitor: 'https://www.himssconference.com/exhibition-sponsorship-opportunities/',
+    visitor: 'https://www.himssconference.com/register/'
+  },
+  rehacare: {
+    exhibitor: 'https://www.rehacare.com/en/Exhibit/Trade_Fair_Participation/Become_an_exhibitor/Become_an_exhibitor',
+    visitor: 'https://www.rehacare.com/en/visit/facts-figures'
+  },
+  'whx-dubai': {
+    exhibitor: 'https://www.worldhealthexpo.com/events/healthcare/dubai/exhibit/apply-for-a-stand/',
+    visitor: 'https://www.worldhealthexpo.com/events/healthcare/dubai/choose-your-ticket/'
+  },
+  'medical-taiwan': {
+    exhibitor: 'https://www.medicaltaiwan.com.tw/en/menu/DA10C1E913B393ADD0636733C6861689/info.html'
+  },
+  'smart-kaohsiung': {exhibitor:'https://smartcity.org.tw/vendor.php?k=ks'},
+  'care-japan': {exhibitor:'https://www.care-show.com/exhibit/'},
+  'care-birmingham': {visitor:'https://www.careshow.co.uk/faqs'},
+  'care-xpo': {visitor:'https://www.care-xpo.de/en/visit'},
+  'abilities-ny': {visitor:'https://www.abilities.com/new-york/show-info'},
+  'abilities-chicago': {visitor:'https://www.abilities.com/chicago/show-info'},
+  'abilities-houston': {visitor:'https://www.abilities.com/houston/show-info'},
+  dmea: {visitor:'https://dmea.de/en/trade-fair/plan-your-visit/opening-hours/'},
+  hospitalar: {visitor:'https://www.hospitalar.com/en/faq/'}
+};
 const taipei = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());
 const shift = (date, n) => {const day = new Date(date + 'T12:00:00Z'); day.setUTCDate(day.getUTCDate()+n); return day.toISOString().slice(0,10);};
 let data;
+let audience;
 let showHelp;
 let active = new URLSearchParams();
 const saved = new Set(JSON.parse(localStorage.getItem('expo-saved') || '[]'));
@@ -79,6 +114,7 @@ languageButton.onclick = () => {
   translateInterface();
   updateLanguageButton();
   updateTextSize();
+  updateAudience();
   theme();
   locationOptions();
   route();
@@ -162,14 +198,29 @@ function showExhibitionResults() {
   const title = get('results-title');
   title.focus({preventScroll:true});
   const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
-  title.scrollIntoView({block:'start',behavior});
+  get('exhibition-list').scrollIntoView({block:'start',behavior});
 }
-for (const button of document.querySelectorAll('[data-hero-topic]')) {
+const audienceButtons = document.querySelectorAll('[data-audience]');
+function updateAudience() {
+  get('audience-context').hidden = !audience;
+  get('audience-label').textContent = audience ? t(audience === 'exhibitor' ? '廠商參展' : '一般民眾參觀') : '';
+  for (const button of audienceButtons) {
+    button.setAttribute('aria-pressed',String(button.dataset.audience === audience));
+  }
+}
+for (const button of audienceButtons) {
   button.onclick = () => {
-    if (selectTopic(button.dataset.heroTopic)) showExhibitionResults();
-    else form.reportValidity();
+    audience = button.dataset.audience;
+    updateAudience();
+    render();
+    showExhibitionResults();
   };
 }
+get('change-audience').onclick = () => {
+  const button = [...audienceButtons].find(option => option.dataset.audience === audience);
+  button.focus({preventScroll:true});
+  button.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+};
 function matches(event, query) {
   const fields = [event.name,event.venue,event.city,event.country,event.continent,...event.topics];
   const searchable = [...fields,...fields.map(value => english[value] || value),englishEventNames[event.id]].join(' ').toLowerCase();
@@ -472,11 +523,13 @@ function card(event, myExpos = false) {
     tags.append(tag);
   }
   body.append(tags);
-  const link = el('a',event.announcement ? '查看官方公告 ↗':'前往展覽官網 ↗');
-  link.href = event.url;
+  const direct = entryLinks[event.id]?.[audience];
+  const link = el('a',direct ? (audience === 'exhibitor' ? '參展申請／洽詢 ↗' : '查看官方參觀資訊 ↗') : event.announcement ? '查看官方公告 ↗':'前往展覽官網 ↗');
+  link.href = direct || event.url;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   body.append(...eventActions(event,myExpos,link));
+  if (audience && !direct) body.append(el('small',audience === 'exhibitor' ? '目前沒有獨立的參展報名連結。' : '目前沒有獨立的參觀連結。','entry-note'));
   if (event.checked) body.append(el('small',localized('最後查核 ','Last checked ')+event.checked,'event-checked'));
   article.append(cover,body);
   return article;

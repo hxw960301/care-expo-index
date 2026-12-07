@@ -7,18 +7,16 @@
 <section class="browse-hero" aria-labelledby="browse-title">
 <div class="hero-copy">
 <p class="hero-scope">台灣與海外展覽</p>
-<h1 id="browse-title">你想找哪一類展覽？</h1>
-<p class="hero-description">選一個主題，探索即將登場的展覽。</p>
-<a class="hero-browse" href="#exhibition-list">瀏覽展覽列表</a>
+<h1 id="browse-title">你想怎麼參與展覽？</h1>
+<p class="hero-description">選擇參展或參觀，再找適合你的展覽。</p>
 </div>
-<div class="hero-topics" role="group" aria-label="依主題探索">
-<button class="hero-topic" type="button" data-hero-topic="輔具"><span class="topic-icon icon-mobility" aria-hidden="true"><i></i></span><strong>輔具</strong><span class="topic-description">行動、復健與無障礙生活</span></button>
-<button class="hero-topic" type="button" data-hero-topic="長照"><span class="topic-icon icon-care" aria-hidden="true"><i></i></span><strong>長照</strong><span class="topic-description">高齡福祉與照護服務</span></button>
-<button class="hero-topic" type="button" data-hero-topic="遠距醫療"><span class="topic-icon icon-remote" aria-hidden="true"><i></i></span><strong>遠距醫療</strong><span class="topic-description">遠端診療與居家監測</span></button>
-<button class="hero-topic" type="button" data-hero-topic="智慧醫療"><span class="topic-icon icon-smart" aria-hidden="true"><i></i></span><strong>智慧醫療</strong><span class="topic-description">數位健康與醫療科技</span></button>
+<div class="hero-topics" role="group" aria-label="選擇展覽參與方式">
+<button class="hero-topic" type="button" data-audience="exhibitor" aria-pressed="false"><span class="topic-icon icon-booth" aria-hidden="true"><i></i></span><strong>廠商參展</strong><span class="topic-description">查看展位申請與參展報名</span></button>
+<button class="hero-topic" type="button" data-audience="visitor" aria-pressed="false"><span class="topic-icon icon-ticket" aria-hidden="true"><i></i></span><strong>一般民眾參觀</strong><span class="topic-description">查看入場資格、參觀資訊或登記</span></button>
 </div>
 </section>
 <div id="exhibition-list" class="exhibition-library">
+<div id="audience-context" class="audience-context" hidden><strong id="audience-label"></strong><button id="change-audience" type="button">切換身分</button></div>
 <form id="expo-search" class="expo-search" role="search" aria-label="展覽搜尋">
 <label for="query">搜尋展覽</label>
 <div class="expo-search-row">
