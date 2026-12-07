@@ -1,0 +1,638 @@
+[
+  {
+    "id": "medical-taiwan",
+    "image": "covers/medical-taiwan.jpg",
+    "name": "2027 台灣國際醫療暨健康照護展",
+    "start": "2027-07-08",
+    "end": "2027-07-10",
+    "continent": "亞洲",
+    "country": "台灣",
+    "city": "台北",
+    "venue": "南港展覽館一館",
+    "topics": [
+      "長照",
+      "智慧醫療"
+    ],
+    "url": "https://www.medicaltaiwan.com.tw/zh-tw/menu/089055A5365EB33CD0636733C6861689/info.html",
+    "hours": [
+      "09:30",
+      "17:30"
+    ],
+    "last": [
+      "09:30",
+      "16:30"
+    ],
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "healthy-aging",
+    "name": "2027 高齡健康產業博覽會",
+    "start": "2027-08-06",
+    "end": "2027-08-08",
+    "continent": "亞洲",
+    "country": "台灣",
+    "city": "台北",
+    "venue": "台北世貿一館",
+    "topics": [
+      "長照",
+      "智慧醫療"
+    ],
+    "url": "https://www.taiwan-healthcare.org/hats/zh/exhibit.php",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "china-aid",
+    "name": "CHINA AID 2027 上海國際養老、輔具及康復醫療博覽會",
+    "start": "2027-06-10",
+    "end": "2027-06-12",
+    "continent": "亞洲",
+    "country": "中國",
+    "city": "上海",
+    "venue": "上海新國際博覽中心",
+    "topics": [
+      "輔具",
+      "長照"
+    ],
+    "url": "https://www.china-aid.com/exhibitor-faqs",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "hcr-tokyo",
+    "image": "covers/hcr-tokyo.jpg",
+    "name": "H.C.R. 2027 國際福祉機器展",
+    "start": "2027-10-13",
+    "end": "2027-10-15",
+    "continent": "亞洲",
+    "country": "日本",
+    "city": "東京",
+    "venue": "東京 Big Sight 東館 1–6",
+    "topics": [
+      "輔具",
+      "長照"
+    ],
+    "url": "https://hcr.or.jp/en/information/77",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "rehab-karlsruhe",
+    "name": "REHAB Karlsruhe 2027",
+    "start": "2027-05-13",
+    "end": "2027-05-15",
+    "continent": "歐洲",
+    "country": "德國",
+    "city": "卡爾斯魯厄",
+    "venue": "Messe Karlsruhe",
+    "topics": [
+      "輔具",
+      "長照"
+    ],
+    "url": "https://www.rehab-karlsruhe.com/en/",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "dmea",
+    "name": "DMEA 2027 數位醫療展",
+    "start": "2027-04-13",
+    "end": "2027-04-15",
+    "continent": "歐洲",
+    "country": "德國",
+    "city": "慕尼黑",
+    "venue": "Messe München",
+    "topics": [
+      "遠距醫療",
+      "智慧醫療"
+    ],
+    "url": "https://dmea.de/en/trade-fair/plan-your-visit/opening-hours/",
+    "hours": [
+      "10:00",
+      "18:00"
+    ],
+    "last": [
+      "10:00",
+      "16:00"
+    ],
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "hospitalar",
+    "name": "Hospitalar 2027",
+    "start": "2027-05-18",
+    "end": "2027-05-21",
+    "continent": "美洲",
+    "country": "巴西",
+    "city": "聖保羅",
+    "venue": "São Paulo Expo",
+    "topics": [
+      "智慧醫療"
+    ],
+    "url": "https://www.hospitalar.com/en/",
+    "hours": [
+      "11:00",
+      "20:00"
+    ],
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "ahw",
+    "image": "covers/ahw.jpg",
+    "name": "Australian Healthcare Week 2027",
+    "start": "2027-03-17",
+    "end": "2027-03-18",
+    "continent": "大洋洲",
+    "country": "澳洲",
+    "city": "雪梨",
+    "venue": "ICC Sydney",
+    "topics": [
+      "長照",
+      "智慧醫療"
+    ],
+    "url": "https://iccsydney.com.au/events/australian-healthcare-week-2027/",
+    "hours": [
+      "08:30",
+      "17:00"
+    ],
+    "last": [
+      "08:30",
+      "16:00"
+    ],
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "atsa-hobart",
+    "name": "ATSA 無障礙生活展｜荷巴特",
+    "start": "2027-03-04",
+    "end": "2027-03-04",
+    "continent": "大洋洲",
+    "country": "澳洲",
+    "city": "荷巴特",
+    "venue": "Princes Wharf",
+    "topics": [
+      "輔具"
+    ],
+    "url": "https://atsa.org.au/",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "atsa-perth",
+    "name": "ATSA 無障礙生活展｜伯斯",
+    "start": "2027-05-19",
+    "end": "2027-05-20",
+    "continent": "大洋洲",
+    "country": "澳洲",
+    "city": "伯斯",
+    "venue": "Claremont Showground",
+    "topics": [
+      "輔具"
+    ],
+    "url": "https://atsa.org.au/",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "atsa-melbourne",
+    "name": "ATSA 無障礙生活展｜墨爾本",
+    "start": "2027-05-26",
+    "end": "2027-05-27",
+    "continent": "大洋洲",
+    "country": "澳洲",
+    "city": "墨爾本",
+    "venue": "Melbourne Showgrounds",
+    "topics": [
+      "輔具"
+    ],
+    "url": "https://atsa.org.au/",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "whx-dubai",
+    "name": "World Health Expo Dubai 2027",
+    "start": "2027-01-25",
+    "end": "2027-01-28",
+    "continent": "亞洲",
+    "country": "阿拉伯聯合大公國",
+    "city": "杜拜",
+    "venue": "Dubai Exhibition Centre、Dubai World Trade Centre",
+    "topics": [
+      "智慧醫療"
+    ],
+    "url": "https://www.worldhealthexpo.com/events/healthcare/dubai/",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "whx-tech",
+    "image": "covers/whx-tech.jpg",
+    "name": "WHX Tech 2027 數位醫療展",
+    "start": "2027-01-26",
+    "end": "2027-01-28",
+    "continent": "亞洲",
+    "country": "阿拉伯聯合大公國",
+    "city": "杜拜",
+    "venue": "Dubai World Trade Centre",
+    "topics": [
+      "智慧醫療"
+    ],
+    "url": "https://www.worldhealthexpo.com/events/healthcare/tech/",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "care-xpo",
+    "name": "care:xpo 2027 專業照護展",
+    "start": "2027-04-20",
+    "end": "2027-04-22",
+    "continent": "歐洲",
+    "country": "德國",
+    "city": "紐倫堡",
+    "venue": "Exhibition Centre Nuremberg",
+    "topics": [
+      "長照"
+    ],
+    "url": "https://www.care-xpo.de/en/visit",
+    "hours": [
+      "09:00",
+      "17:00"
+    ],
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "kimes",
+    "name": "KIMES 2027 韓國國際醫療器材及醫院設備展",
+    "start": "2027-03-18",
+    "end": "2027-03-21",
+    "continent": "亞洲",
+    "country": "韓國",
+    "city": "首爾",
+    "venue": "COEX",
+    "topics": [
+      "智慧醫療"
+    ],
+    "url": "https://www.kimes.kr/eng/",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "medical-india",
+    "name": "Medical Fair India 2027",
+    "start": "2027-03-13",
+    "end": "2027-03-15",
+    "continent": "亞洲",
+    "country": "印度",
+    "city": "新德里",
+    "venue": "Bharat Mandapam（Pragati Maidan）",
+    "topics": [
+      "智慧醫療"
+    ],
+    "url": "https://www.medicalfair-india.com/",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "whx-jakarta",
+    "name": "WHX Jakarta 2027",
+    "start": "2027-03-31",
+    "end": "2027-04-02",
+    "continent": "亞洲",
+    "country": "印尼",
+    "city": "坦格朗縣",
+    "venue": "Indonesia Convention Exhibition（BSD City）",
+    "topics": [
+      "智慧醫療"
+    ],
+    "url": "https://www.worldhealthexpo.com/events/healthcare/jakarta/",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "whx-lagos",
+    "name": "WHX Lagos 2027",
+    "start": "2027-06-01",
+    "end": "2027-06-03",
+    "continent": "非洲",
+    "country": "奈及利亞",
+    "city": "拉哥斯",
+    "venue": "Landmark Centre",
+    "topics": [
+      "智慧醫療"
+    ],
+    "url": "https://www.worldhealthexpo.com/events/healthcare/lagos/",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "whx-miami",
+    "name": "WHX Miami 2027",
+    "start": "2027-06-16",
+    "end": "2027-06-18",
+    "continent": "美洲",
+    "country": "美國",
+    "city": "邁阿密海灘",
+    "venue": "Miami Beach Convention Center",
+    "topics": [
+      "智慧醫療"
+    ],
+    "url": "https://www.worldhealthexpo.com/events/healthcare/miami/",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "whx-osaka",
+    "name": "WHX Osaka 2027",
+    "start": "2027-06-30",
+    "end": "2027-07-02",
+    "continent": "亞洲",
+    "country": "日本",
+    "city": "大阪",
+    "venue": "INTEX Osaka",
+    "topics": [
+      "智慧醫療"
+    ],
+    "url": "https://www.worldhealthexpo.com/events/healthcare/japan/",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "whx-kuala-lumpur",
+    "name": "WHX Kuala Lumpur 2027",
+    "start": "2027-07-13",
+    "end": "2027-07-15",
+    "continent": "亞洲",
+    "country": "馬來西亞",
+    "city": "吉隆坡",
+    "venue": "MITEC",
+    "topics": [
+      "智慧醫療"
+    ],
+    "url": "https://www.worldhealthexpo.com/events/healthcare/kualalumpur/",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "whx-nairobi",
+    "name": "WHX Nairobi 2027",
+    "start": "2027-09-15",
+    "end": "2027-09-17",
+    "continent": "非洲",
+    "country": "肯亞",
+    "city": "奈洛比",
+    "venue": "Kenyatta International Convention Centre",
+    "topics": [
+      "智慧醫療"
+    ],
+    "url": "https://www.worldhealthexpo.com/events/healthcare/nairobi/",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "whx-johannesburg",
+    "name": "WHX Johannesburg 2027",
+    "start": "2027-10-06",
+    "end": "2027-10-08",
+    "continent": "非洲",
+    "country": "南非",
+    "city": "米德蘭",
+    "venue": "Gallagher Convention Centre",
+    "topics": [
+      "智慧醫療"
+    ],
+    "url": "https://www.worldhealthexpo.com/events/healthcare/johannesburg/",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "abilities-la",
+    "image": "covers/abilities-la.jpg",
+    "name": "Abilities Expo｜洛杉磯都會區",
+    "start": "2027-01-14",
+    "end": "2027-01-16",
+    "continent": "美洲",
+    "country": "美國",
+    "city": "長灘",
+    "venue": "Long Beach Convention Center",
+    "topics": [
+      "輔具"
+    ],
+    "url": "https://www.abilities.com/los-angeles",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "abilities-ny",
+    "name": "Abilities Expo｜紐約都會區",
+    "start": "2027-04-30",
+    "end": "2027-05-02",
+    "continent": "美洲",
+    "country": "美國",
+    "city": "愛迪生",
+    "venue": "New Jersey Convention & Expo Center",
+    "topics": [
+      "輔具"
+    ],
+    "url": "https://www.abilities.com/new-york/show-info",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "abilities-chicago",
+    "name": "Abilities Expo｜芝加哥都會區",
+    "start": "2027-06-11",
+    "end": "2027-06-13",
+    "continent": "美洲",
+    "country": "美國",
+    "city": "紹姆堡",
+    "venue": "Renaissance Schaumburg Convention Center",
+    "topics": [
+      "輔具"
+    ],
+    "url": "https://www.abilities.com/chicago/show-info",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "abilities-houston",
+    "name": "Abilities Expo｜休士頓",
+    "start": "2027-08-06",
+    "end": "2027-08-08",
+    "continent": "美洲",
+    "country": "美國",
+    "city": "休士頓",
+    "venue": "NRG Center（E 館）",
+    "topics": [
+      "輔具"
+    ],
+    "url": "https://www.abilities.com/houston",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "abilities-phoenix",
+    "name": "Abilities Expo｜鳳凰城都會區",
+    "start": "2027-09-10",
+    "end": "2027-09-12",
+    "continent": "美洲",
+    "country": "美國",
+    "city": "斯科茨代爾",
+    "venue": "WestWorld of Scottsdale",
+    "topics": [
+      "輔具"
+    ],
+    "url": "https://www.abilities.com/phoenix",
+    "hours": [
+      "11:00",
+      "17:00"
+    ],
+    "last": [
+      "11:00",
+      "16:00"
+    ],
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "abilities-orlando",
+    "name": "Abilities Expo｜奧蘭多都會區",
+    "start": "2027-10-08",
+    "end": "2027-10-10",
+    "continent": "美洲",
+    "country": "美國",
+    "city": "基西米",
+    "venue": "Osceola Heritage Park Events Center",
+    "topics": [
+      "輔具"
+    ],
+    "url": "https://www.abilities.com/orlando",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "care-japan",
+    "image": "covers/care-japan.jpg",
+    "name": "Care Show Japan 2027 長照與高齡福祉展",
+    "start": "2027-03-17",
+    "end": "2027-03-19",
+    "continent": "亞洲",
+    "country": "日本",
+    "city": "東京",
+    "venue": "東京 Big Sight 西館",
+    "topics": [
+      "長照",
+      "智慧醫療"
+    ],
+    "url": "https://www.care-show.com/exhibit/",
+    "hours": [
+      "10:00",
+      "17:00"
+    ],
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "smart-kaohsiung",
+    "name": "2027 高雄智慧城市展｜智慧醫療展區",
+    "start": "2027-03-18",
+    "end": "2027-03-20",
+    "continent": "亞洲",
+    "country": "台灣",
+    "city": "高雄",
+    "venue": "高雄展覽館",
+    "topics": [
+      "長照",
+      "遠距醫療",
+      "智慧醫療"
+    ],
+    "url": "https://smartcity.org.tw/vendor.php?k=ks",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "medical-thailand",
+    "name": "MEDICAL FAIR THAILAND 2027",
+    "start": "2027-09-08",
+    "end": "2027-09-10",
+    "continent": "亞洲",
+    "country": "泰國",
+    "city": "曼谷",
+    "venue": "曼谷國際貿易展覽中心（BITEC）",
+    "topics": [
+      "輔具"
+    ],
+    "url": "https://www.medicalfair-thailand.com/event-overview/",
+    "hours": [
+      "10:00",
+      "18:00"
+    ],
+    "last": [
+      "10:00",
+      "17:00"
+    ],
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "care-birmingham",
+    "image": "covers/care-birmingham.jpg",
+    "name": "Care Show Birmingham 2027",
+    "start": "2027-10-06",
+    "end": "2027-10-07",
+    "continent": "歐洲",
+    "country": "英國",
+    "city": "伯明翰",
+    "venue": "NEC Birmingham",
+    "topics": [
+      "長照"
+    ],
+    "url": "https://www.careshow.co.uk/faqs",
+    "hours": [
+      "10:00",
+      "17:00"
+    ],
+    "last": [
+      "10:00",
+      "16:00"
+    ],
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "himss",
+    "image": "covers/himss.jpg",
+    "name": "HIMSS27 全球健康科技展",
+    "start": "2027-04-06",
+    "end": "2027-04-08",
+    "continent": "美洲",
+    "country": "美國",
+    "city": "芝加哥",
+    "venue": "McCormick Place",
+    "topics": ["遠距醫療", "智慧醫療"],
+    "url": "https://www.himssconference.com/",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "atlife",
+    "image": "covers/atlife.jpg",
+    "name": "ATLife 2027 臺灣輔具暨長期照護大展",
+    "start": "2027-05-13",
+    "end": "2027-05-16",
+    "continent": "亞洲",
+    "country": "台灣",
+    "city": "台北",
+    "venue": "南港展覽館一館 1 樓",
+    "topics": [
+      "輔具",
+      "長照"
+    ],
+    "hours": [
+      "10:00",
+      "18:00"
+    ],
+    "last": [
+      "10:00",
+      "17:00"
+    ],
+    "url": "https://www.chanchao.com.tw/ATLife/",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "rehacare",
+    "image": "covers/rehacare.jpg",
+    "name": "REHACARE International 2027",
+    "start": "2027-09-15",
+    "end": "2027-09-18",
+    "continent": "歐洲",
+    "country": "德國",
+    "city": "杜塞道夫",
+    "venue": "Messe Düsseldorf",
+    "topics": [
+      "輔具",
+      "長照"
+    ],
+    "hours": [
+      "10:00",
+      "18:00"
+    ],
+    "last": [
+      "10:00",
+      "17:00"
+    ],
+    "url": "https://www.rehacare.com/en/At_a_glance",
+    "checked": "2026-12-07"
+  }
+]

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>展覽索引｜台灣與海外展覽</title><link rel="stylesheet" href="style.css"><script defer src="i18n.js"></script><script defer src="app.js"></script>
+<header><nav aria-label="主導覽"><a class="brand" href="#">展覽索引</a><div class="tools"><a href="#my-expos" id="my-expos-link">我的展覽</a><a href="#help">幫助中心</a><button id="language" type="button" lang="en">English</button><button id="size" type="button">Aa</button><button id="theme" type="button">切換深淺模式</button></div></nav></header>
+<main>
+<section id="browse"><div class="intro"><h1>找一場值得去的展。</h1><p>台灣與海外的輔具、長照、遠距醫療及智慧醫療展覽。</p></div>
+<form id="expo-search" class="expo-search" role="search" aria-label="展覽搜尋">
+<label for="query">搜尋展覽</label>
+<div class="expo-search-row">
+<input id="query" type="search" placeholder="輸入展名、主題、國家、城市或場館" enterkeyhint="search">
+<button class="primary" type="submit">搜尋</button>
+</div>
+</form>
+<div class="layout"><details id="filters"><summary>條件篩選</summary><form id="filter-form">
+<fieldset><legend>地區</legend>
+<label>洲別<select name="continent"><option value="">所有洲別</option></select></label>
+<label>國家／地區<select name="country" disabled><option value="">請先選洲別</option></select></label>
+<label>城市<select name="city" disabled><option value="">請先選國家／地區</option></select></label>
+</fieldset>
+<fieldset><legend>展覽日期</legend><div class="shortcuts"><button type="button" data-date="weekend">本週末</button><button type="button" data-date="30">未來 30 天</button></div><label>開始日期<input type="date" name="start"></label><label>結束日期<input type="date" name="end"></label></fieldset>
+<fieldset><legend>開放時段</legend><label><input type="checkbox" data-select-all="time" aria-label="全選開放時段"> 全選</label><label><input type="checkbox" name="time" value="morning"> 上午</label><label><input type="checkbox" name="time" value="afternoon"> 下午</label><label><input type="checkbox" name="time" value="evening"> 晚上</label></fieldset>
+<fieldset><legend>展覽主題</legend><label><input type="checkbox" data-select-all="topic" aria-label="全選展覽主題"> 全選</label><label><input type="checkbox" name="topic" value="輔具"> 輔具</label><label><input type="checkbox" name="topic" value="長照"> 長照</label><label><input type="checkbox" name="topic" value="遠距醫療"> 遠距醫療</label><label><input type="checkbox" name="topic" value="智慧醫療"> 智慧醫療</label></fieldset>
+<div class="actions"><button class="primary">套用篩選</button><button type="reset">清除篩選</button></div></form></details>
+<section aria-labelledby="results-title"><div class="result-head"><h2 id="results-title" tabindex="-1">近期展覽</h2><span id="count" role="status"></span></div><div id="chips" class="chips"></div><div id="events">載入展覽資訊中…</div></section></div></section>
+<section id="my-expos" hidden>
+<div class="intro"><a href="#">返回展覽列表</a><h1 id="my-expos-title" tabindex="-1">我的展覽</h1><p id="my-expos-count" role="status"></p></div>
+<div class="calendar-view-buttons" role="group" aria-label="展覽顯示方式">
+<button id="show-calendar" type="button" aria-pressed="true">月曆</button>
+<button id="show-saved-list" type="button" aria-pressed="false">列表</button>
+</div>
+<section id="site-calendar" aria-labelledby="calendar-month">
+<div class="calendar-toolbar"><h2 id="calendar-month" aria-live="polite"></h2><div class="calendar-nav" role="group" aria-label="切換月份"><button id="prev-month" type="button">上個月</button><button id="current-month" type="button">本月</button><button id="next-month" type="button">下個月</button></div></div>
+<div class="calendar-week" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+<div id="calendar-days" class="calendar-days"></div>
+</section>
+<div id="my-expos-list" aria-live="polite">載入展覽資訊中…</div>
+</section>
+<section id="help" hidden><div class="intro"><a href="#">返回展覽列表</a><h1>幫助中心</h1><label class="search">搜尋說明<input id="help-query" type="search" placeholder="試試搜尋：海外展、日期篩選、報名"></label></div><div id="help-notice" hidden></div><div id="help-content"></div></section>
+</main><footer>展覽索引 · 展期與入場資訊以主辦單位公告為準</footer></html>
