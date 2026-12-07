@@ -75,7 +75,8 @@ html[lang="en"] .hero-copy h1 {max-inline-size: 12ch; font-size: clamp(2.25rem, 
 .hero-topics .hero-topic {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
   gap: .42rem;
   min-height: 9.25rem;
   padding: clamp(.7rem, 2vw, 1.2rem);
@@ -83,14 +84,13 @@ html[lang="en"] .hero-copy h1 {max-inline-size: 12ch; font-size: clamp(2.25rem, 
   border-radius: .75rem;
   color: #fafafa;
   background: #ffffff0d;
-  text-align: start;
+  text-align: center;
   line-height: 1.35;
   transition: background .18s, border-color .18s, transform .18s;
 }
 .hero-topics .hero-topic:hover {border-color: #eaeaea; background: #ffffff1c; transform: translateY(-2px)}
 .browse-hero :focus-visible {outline: 2px solid #fff; outline-offset: 3px}
 .hero-topic strong {font-size: 1.12rem; overflow-wrap: anywhere}
-.topic-description {font-size: .875rem; color: var(--hero-muted); overflow-wrap: anywhere}
 .topic-icon {
   position: relative;
   display: block;

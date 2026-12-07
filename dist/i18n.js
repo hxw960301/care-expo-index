@@ -5,8 +5,6 @@ const english = {
   "選擇展覽參與方式": "Choose how to take part",
   "廠商參展": "Exhibit",
   "一般民眾參觀": "Visit",
-  "查看展位申請與參展報名": "Find booth applications and exhibitor registration",
-  "查看入場資格、參觀資訊或登記": "Check entry requirements, visitor information or registration",
   "切換身分": "Switch mode",
   "參展申請／洽詢 ↗": "Exhibitor applications and enquiries ↗",
   "查看官方參觀資訊 ↗": "Official visitor information ↗",
