@@ -581,7 +581,10 @@
     "country": "美國",
     "city": "芝加哥",
     "venue": "McCormick Place",
-    "topics": ["遠距醫療", "智慧醫療"],
+    "topics": [
+      "遠距醫療",
+      "智慧醫療"
+    ],
     "url": "https://www.himssconference.com/",
     "checked": "2026-12-07"
   },
