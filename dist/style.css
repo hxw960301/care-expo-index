@@ -214,9 +214,9 @@ html[data-theme=dark] .event-body .tag {
   background:linear-gradient(135deg,color-mix(in srgb,var(--panel) 90%,var(--text)),var(--panel) 72%);
   border-color:color-mix(in srgb,var(--line) 70%,var(--text));
 }
-.expo-counts dt {display:flex;align-items:center;gap:.55rem;color:var(--muted);font-size:.9rem;font-weight:650;overflow-wrap:anywhere}
-.expo-counts dd {margin:0;font-size:clamp(2.25rem,5vw,3.65rem);font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:-.045em;line-height:1}
-.count-icon {position:relative;flex:none;width:1.2rem;height:1.2rem;color:var(--text)}
+.expo-counts dt {color:var(--muted);font-size:.9rem;font-weight:650;overflow-wrap:anywhere}
+.expo-counts dd {display:flex;align-items:center;gap:.6rem;margin:0;font-size:clamp(2.25rem,5vw,3.65rem);font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:-.045em;line-height:1}
+.count-icon {position:relative;flex:none;width:1.2rem;height:1.2rem;color:var(--muted)}
 .count-icon::before,.count-icon::after {content:"";position:absolute;box-sizing:border-box}
 .count-icon-grid::before,.count-icon-grid::after {
   width:.42rem;height:.42rem;border:1.5px solid currentColor;border-radius:.1rem
