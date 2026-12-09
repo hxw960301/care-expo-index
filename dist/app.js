@@ -236,8 +236,22 @@ languageButton.onclick = () => {
   route();
   showHelp?.();
 };
-window.addEventListener('hashchange',route);
+function followBrowseAnchor() {
+  const anchor = location.hash;
+  if (anchor !== '#expo-search' && anchor !== '#filters') return;
+  if (anchor === '#filters') filters.open = true;
+  get(anchor.slice(1)).scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',() => {
+  route();
+  followBrowseAnchor();
+});
+document.querySelector('.footer-links').addEventListener('click',event => {
+  const anchor = event.target.closest('a');
+  if (anchor?.hash === location.hash) followBrowseAnchor();
+});
 route();
+requestAnimationFrame(followBrowseAnchor);
 
 function dates(type) {
   const today = taipei();
