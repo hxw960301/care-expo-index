@@ -162,6 +162,8 @@ html[data-theme=dark] .event-body .tag {
 .event-summary-main {display:grid;gap:.2rem;min-width:0}
 .event-summary .event-title {font-size:1.03rem;margin:0}
 .event-summary .event-location,.event-summary .date {font-size:.9rem;color:var(--muted);overflow-wrap:anywhere}
+.event-summary-topics {display:flex;flex-wrap:wrap;gap:.25rem .35rem;margin-top:.1rem}
+.event-summary-topic {border:1px solid var(--line);border-radius:.35rem;padding:.03em .4em;font-size:.76rem;line-height:1.45;color:var(--text);overflow-wrap:anywhere}
 .event-summary:hover {background:var(--panel)}
 .event-summary:focus-visible {outline-offset:-3px}
 .event-disclosure > .event-body {border-top:1px solid var(--line)}

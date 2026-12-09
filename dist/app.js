@@ -510,6 +510,11 @@ function card(event, myExpos = false) {
   const summary = el('summary',null,'event-summary');
   const title = el('span',null,'event-summary-main');
   title.append(el('strong',eventName(event),'event-title'),el('span',location,'event-location'));
+  if (event.topics.length) {
+    const topics = el('span',null,'event-summary-topics');
+    for (const topic of event.topics) topics.append(el('span',topic,'event-summary-topic'));
+    title.append(topics);
+  }
   summary.append(title,el('span',range,'date'));
   body.append(cover,el('p',hours));
   const tags = el('div',null,'tags');
