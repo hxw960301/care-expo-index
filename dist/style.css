@@ -153,5 +153,22 @@ html[data-theme=dark] .event-body .tag {
   background: #2a2a2a;
 }
 .event-overview {margin: .4rem 0 .8rem}
-.event-overview summary {display: list-item; width: fit-content; padding: .4rem 0}
 .event-overview p {margin: .25rem 0 .4rem}
+.event-month .event-grid {grid-template-columns: minmax(0,1fr); gap: .5rem}
+.event-disclosure > .event-summary {display:grid;grid-template-columns:minmax(0,1fr) auto 1.1rem;align-items:center;gap:.55rem 1rem;padding:.7rem .9rem;list-style:none}
+.event-summary::-webkit-details-marker {display:none}
+.event-summary::after {content:"+";grid-column:3;grid-row:1;font-size:1.15rem;text-align:center}
+.event-disclosure[open] > .event-summary::after {content:"−"}
+.event-summary-main {display:grid;gap:.2rem;min-width:0}
+.event-summary .event-title {font-size:1.03rem;margin:0}
+.event-summary .event-location,.event-summary .date {font-size:.9rem;color:var(--muted);overflow-wrap:anywhere}
+.event-summary:hover {background:var(--panel)}
+.event-summary:focus-visible {outline-offset:-3px}
+.event-disclosure > .event-body {border-top:1px solid var(--line)}
+.event-disclosure .event-cover {width:min(100%,22rem);margin-bottom:.6rem;border-radius:.4rem}
+.event-disclosure .event-cover[hidden] {display:none}
+@media(max-width:38rem) {
+  .event-disclosure > .event-summary {grid-template-columns:minmax(0,1fr) 1.1rem;gap:.18rem .5rem}
+  .event-summary .date {grid-column:1}
+  .event-summary::after {grid-column:2}
+}

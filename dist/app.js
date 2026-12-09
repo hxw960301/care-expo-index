@@ -491,17 +491,14 @@ function card(event, myExpos = false) {
   const article = el('article',null,'event');
   const cover = el('div',null,'event-cover');
   cover.setAttribute('aria-hidden','true');
-  const coverCopy = el('div',null,'cover-copy');
-  coverCopy.append(el('span',[event.country,event.city].filter(Boolean).map(t).join(localized('・',' · ')),'cover-location'));
-  coverCopy.append(el('strong',eventName(event),'cover-title'));
-  cover.append(coverCopy);
+  cover.hidden = !event.image;
   if (event.image) {
     const image = el('img');
     image.alt = '';
     image.loading = 'lazy';
     image.decoding = 'async';
     image.onload = () => { cover.classList.add('has-image'); };
-    image.onerror = () => { image.remove(); };
+    image.onerror = () => { cover.hidden = true; };
     image.src = event.image;
     cover.append(image);
   }
@@ -509,7 +506,12 @@ function card(event, myExpos = false) {
   const range = dateLabel(event.start)+(event.start === event.end ? '' : localized('至 ',' – ')+dateLabel(event.end,event.start));
   const hours = event.hours ? event.hours.join('–')+(event.last ? localized('（末日 '+event.last.join('–')+'）',' (last day: '+event.last.join('–')+')'):'') : '開放時間待公布';
   const location = [event.country,event.city].filter(Boolean).map(t).join(localized('・',' · '))+(event.venue ? localized('｜',' | ')+t(event.venue) : '');
-  body.append(el('div',range,'date'),el(myExpos ? 'h3' : 'h4',eventName(event),'event-title'),el('p',location,'event-location'),el('p',hours));
+  const disclosure = el('details',null,'event-disclosure');
+  const summary = el('summary',null,'event-summary');
+  const title = el('span',null,'event-summary-main');
+  title.append(el('strong',eventName(event),'event-title'),el('span',location,'event-location'));
+  summary.append(title,el('span',range,'date'));
+  body.append(cover,el('p',hours));
   const tags = el('div',null,'tags');
   for (const topic of event.topics) {
     const tag = el(myExpos ? 'span' : 'button',topic,'tag');
@@ -523,12 +525,12 @@ function card(event, myExpos = false) {
     tags.append(tag);
   }
   body.append(tags);
-  const overview = el('details',null,'event-overview');
+  const overview = el('section',null,'event-overview');
   const descriptions = exhibitionOverviews[event.id];
   const description = descriptions
     ? localized(...descriptions)
     : t('主題：')+event.topics.map(t).join(localized('、',', '));
-  overview.append(el('summary','展覽簡介'),el('p',description));
+  overview.append(el('strong','展覽簡介'),el('p',description));
   body.append(overview);
   const direct = entryLinks[event.id]?.[audience];
   const link = el('a',direct ? (audience === 'exhibitor' ? '參展申請／洽詢 ↗' : '查看官方參觀資訊 ↗') : event.announcement ? '查看官方公告 ↗':'前往展覽官網 ↗');
@@ -538,7 +540,8 @@ function card(event, myExpos = false) {
   body.append(...eventActions(event,myExpos,link));
   if (audience && !direct) body.append(el('small',audience === 'exhibitor' ? '目前沒有獨立的參展報名連結。' : '目前沒有獨立的參觀連結。','entry-note'));
   if (event.checked) body.append(el('small',localized('最後查核 ','Last checked ')+event.checked,'event-checked'));
-  article.append(cover,body);
+  disclosure.append(summary,body);
+  article.append(disclosure);
   return article;
 }
 form.onsubmit = event => {
