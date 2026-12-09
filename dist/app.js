@@ -103,45 +103,107 @@ function route() {
   document.title = t(help ? '幫助中心｜展覽索引' : myExpos ? '我的展覽｜展覽索引' : '展覽索引｜台灣與海外展覽');
 }
 const guideSteps = [
-  [
-    ['選擇參展或參觀','Choose how to attend'],
-    ['在首頁選「廠商參展」或「一般民眾參觀」。展覽有提供對應的官方連結時，點開展覽就能前往。','Choose Exhibitor or Visitor on the homepage. Open an exhibition to find the relevant official link when available.']
-  ],
-  [
-    ['搜尋與篩選展覽','Search and filter'],
-    ['輸入展名、主題、國家、城市或場館。再用「條件篩選」依地區、日期、時段或主題縮小範圍。','Search by name, topic, country, city, or venue. Use filters to narrow results by location, dates, opening hours, or topic.']
-  ],
-  [
-    ['查看展覽詳情','View exhibition details'],
-    ['清單上可以直接看到日期、地點和主題。點開任一列，即可閱讀展覽簡介與查看官方連結。','The list shows dates, locations, and topics. Open a row to read the overview and find the official website.']
-  ],
-  [
-    ['收藏到我的展覽','Save to My Exhibitions'],
-    ['在展覽詳情按「想參加」，再到上方「我的展覽」，就能用月曆或列表查看已收藏的場次。','Select Interested in the exhibition details, then open My Exhibitions to find your saved events in a calendar or list.']
-  ]
+  ['.hero-topics',['選擇參展或參觀','Choose how to attend'],['從這裡選擇身分，查看對應的參展或參觀資訊。','Choose a role here to find exhibitor or visitor information.']],
+  ['#expo-search',['搜尋展覽','Search exhibitions'],['可以輸入展名、主題、國家、城市或場館。','Search by name, topic, country, city, or venue.']],
+  ['#filters > summary',['條件篩選','Filter exhibitions'],['在這裡依地區、日期、開放時段和主題縮小結果。','Narrow results by location, dates, opening hours, and topic.']],
+  ['#events .event-summary, #results-title',['打開展覽詳情','Open exhibition details'],['展覽列顯示日期、地點和主題。點一下，就能展開簡介和官方連結。','Each row shows dates, location, and topics. Open it for the overview and official website.']],
+  ['#events .event-actions [aria-pressed]',['標記想參加','Mark an exhibition as interested'],['點「想參加」就會把這場展覽加入你的清單。','Select Interested to save this exhibition to your list.']],
+  ['#my-expos-link',['查看我的展覽','View My Exhibitions'],['收藏的場次可以在這裡用月曆或列表查看。','Find your saved exhibitions here in the calendar or list.']]
 ];
 const guide = get('site-guide');
+const guidePanel = get('guide-panel');
+const guideFocus = get('guide-focus');
+const guideStepsForVisit = () => guideSteps.filter((_,index) => index !== 4 || get('events').querySelector('.event-disclosure'));
 let guideIndex = 0;
+let visitSteps = [];
+let exampleDisclosure;
+let guideReturn;
+let guideTarget;
+
+function placeGuide() {
+  if (!guide.open || !guideTarget) return;
+  const rect = guideTarget.getBoundingClientRect();
+  const width = document.documentElement.clientWidth;
+  const height = document.documentElement.clientHeight;
+  const left = Math.max(5,rect.left-6);
+  const right = Math.min(width-5,rect.right+6);
+  const top = Math.max(5,rect.top-6);
+  const bottom = Math.min(height-5,rect.bottom+6);
+  guideFocus.hidden = bottom <= top || right <= left;
+  guideFocus.style.left = left+'px';
+  guideFocus.style.top = top+'px';
+  guideFocus.style.width = Math.max(0,right-left)+'px';
+  guideFocus.style.height = Math.max(0,bottom-top)+'px';
+
+  const panelHeight = guidePanel.offsetHeight;
+  const below = height-bottom-10;
+  const above = top-10;
+  const panelTop = below >= panelHeight+8 || below >= above
+    ? Math.min(bottom+8,height-panelHeight-8)
+    : Math.max(8,top-panelHeight-8);
+  const idealLeft = (left+right-guidePanel.offsetWidth)/2;
+  guidePanel.style.top = Math.max(8,panelTop)+'px';
+  guidePanel.style.left = Math.max(8,Math.min(idealLeft,width-guidePanel.offsetWidth-8))+'px';
+}
+function restoreExample() {
+  if (exampleDisclosure) exampleDisclosure.open = false;
+  exampleDisclosure = null;
+}
 function renderGuide() {
-  const [title,description] = guideSteps[guideIndex];
-  const last = guideIndex === guideSteps.length-1;
   const name = localized('網站導覽','Site Guide');
   get('open-site-guide').textContent = name;
+  if (!guide.open) return;
+  const [selector,title,description] = visitSteps[guideIndex];
+  const last = guideIndex === visitSteps.length-1;
   get('guide-title').textContent = name;
   get('guide-close').setAttribute('aria-label',localized('關閉導覽','Close guide'));
-  get('guide-progress').textContent = (guideIndex+1)+' / '+guideSteps.length;
+  get('guide-progress').textContent = (guideIndex+1)+' / '+visitSteps.length;
   get('guide-step-title').textContent = localized(...title);
   get('guide-description').textContent = localized(...description);
   get('guide-back').textContent = localized('上一步','Back');
   get('guide-back').disabled = guideIndex === 0;
   get('guide-next').textContent = last ? localized('完成','Done') : localized('下一步','Next');
+
+  restoreExample();
+  if (selector === guideSteps[4][0]) {
+    const first = get('events').querySelector('.event-disclosure');
+    if (first && !first.open) {
+      exampleDisclosure = first;
+      first.open = true;
+    }
+    guideTarget = first?.querySelector('.event-actions [aria-pressed]');
+  } else {
+    guideTarget = selector === guideSteps[3][0]
+      ? document.querySelector('#events .event-summary') || get('results-title')
+      : document.querySelector(selector);
+  }
+  guideTarget?.scrollIntoView({block:'center',behavior:'instant'});
+  placeGuide();
 }
 function openSiteGuide() {
+  if (guide.open) return;
+  guideReturn = {x:window.scrollX,y:window.scrollY,restoreRoute:get('browse').hidden};
+  if (get('browse').hidden) {
+    get('help').hidden = true;
+    get('my-expos').hidden = true;
+    get('browse').hidden = false;
+    render();
+  }
+  visitSteps = guideStepsForVisit();
   guideIndex = 0;
-  renderGuide();
   guide.showModal();
-  localStorage.setItem('expo-guide-seen','true');
+  renderGuide();
+  localStorage.setItem('expo-spotlight-guide-seen','true');
 }
+guide.addEventListener('close',() => {
+  restoreExample();
+  guideTarget = null;
+  if (guideReturn.restoreRoute) route();
+  get('open-site-guide').focus({preventScroll:true});
+  window.scrollTo({left:guideReturn.x,top:guideReturn.y,behavior:'instant'});
+});
+window.addEventListener('scroll',placeGuide,{passive:true});
+window.addEventListener('resize',placeGuide);
 get('open-site-guide').onclick = openSiteGuide;
 get('guide-back').onclick = () => {
   guideIndex -= 1;
@@ -149,7 +211,7 @@ get('guide-back').onclick = () => {
   if (guideIndex === 0) get('guide-next').focus();
 };
 get('guide-next').onclick = () => {
-  if (guideIndex === guideSteps.length-1) {
+  if (guideIndex === visitSteps.length-1) {
     guide.close();
     return;
   }
@@ -179,7 +241,7 @@ languageButton.onclick = () => {
 };
 window.addEventListener('hashchange',route);
 route();
-if (!localStorage.getItem('expo-guide-seen')) openSiteGuide();
+
 function dates(type) {
   const today = taipei();
   if (type === '30') return [today,shift(today,29)];
@@ -642,6 +704,8 @@ load('events.json').then(events => {
   const message = '暫時無法載入展覽。請重新整理頁面。';
   get('events').textContent = t(message);
   get('my-expos-list').textContent = t(message);
+}).finally(() => {
+  if (!localStorage.getItem('expo-spotlight-guide-seen')) openSiteGuide();
 });
 load('help.json').then(help => {
   if (help.notice) {get('help-notice').textContent = help.notice;get('help-notice').hidden = false;}

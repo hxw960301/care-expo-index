@@ -175,8 +175,10 @@ html[data-theme=dark] .event-body .tag {
   .event-summary::after {grid-column:2}
 }
 
-#site-guide {width:min(32rem,calc(100% - 2rem));max-height:calc(100% - 2rem);padding:1.15rem;border:1px solid var(--line);border-radius:.75rem;background:var(--panel);color:var(--text)}
-#site-guide::backdrop {background:#0009}
+#site-guide {position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;overflow:hidden;border:0;background:transparent;color:var(--text)}
+#site-guide::backdrop {background:transparent}
+#guide-focus {position:absolute;pointer-events:none;border:2px solid white;border-radius:.65rem;box-shadow:0 0 0 150vmax #000a,0 0 0 1px #000}
+#guide-panel {position:absolute;width:min(23rem,calc(100% - 16px));max-height:calc(100% - 16px);overflow:auto;padding:.8rem 1rem;border:1px solid var(--line);border-radius:.65rem;background:var(--panel);box-shadow:0 .4rem 1.4rem #0005}
 .guide-header,.guide-actions {display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
 .guide-header h2,.guide-content h3 {margin:0}
 .guide-content {padding-block:.8rem 1.15rem}
