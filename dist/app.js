@@ -136,11 +136,13 @@ function renderGuide() {
   get('guide-back').disabled = guideIndex === 0;
   get('guide-next').textContent = last ? localized('完成','Done') : localized('下一步','Next');
 }
-get('open-site-guide').onclick = () => {
+function openSiteGuide() {
   guideIndex = 0;
   renderGuide();
   guide.showModal();
-};
+  localStorage.setItem('expo-guide-seen','true');
+}
+get('open-site-guide').onclick = openSiteGuide;
 get('guide-back').onclick = () => {
   guideIndex -= 1;
   renderGuide();
@@ -177,6 +179,7 @@ languageButton.onclick = () => {
 };
 window.addEventListener('hashchange',route);
 route();
+if (!localStorage.getItem('expo-guide-seen')) openSiteGuide();
 function dates(type) {
   const today = taipei();
   if (type === '30') return [today,shift(today,29)];
