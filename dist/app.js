@@ -523,6 +523,13 @@ function card(event, myExpos = false) {
     tags.append(tag);
   }
   body.append(tags);
+  const overview = el('details',null,'event-overview');
+  const descriptions = exhibitionOverviews[event.id];
+  const description = descriptions
+    ? localized(...descriptions)
+    : t('主題：')+event.topics.map(t).join(localized('、',', '));
+  overview.append(el('summary','展覽簡介'),el('p',description));
+  body.append(overview);
   const direct = entryLinks[event.id]?.[audience];
   const link = el('a',direct ? (audience === 'exhibitor' ? '參展申請／洽詢 ↗' : '查看官方參觀資訊 ↗') : event.announcement ? '查看官方公告 ↗':'前往展覽官網 ↗');
   link.href = direct || event.url;
