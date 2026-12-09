@@ -150,9 +150,8 @@ function restoreExample() {
   exampleDisclosure = null;
 }
 function renderGuide() {
-  const name = localized('網站導覽','Site Guide');
-  get('open-site-guide').textContent = name;
   if (!guide.open) return;
+  const name = localized('網站導覽','Site Guide');
   const [selector,title,description] = visitSteps[guideIndex];
   const last = guideIndex === visitSteps.length-1;
   get('guide-title').textContent = name;
@@ -199,12 +198,10 @@ guide.addEventListener('close',() => {
   restoreExample();
   guideTarget = null;
   if (guideReturn.restoreRoute) route();
-  get('open-site-guide').focus({preventScroll:true});
   window.scrollTo({left:guideReturn.x,top:guideReturn.y,behavior:'instant'});
 });
 window.addEventListener('scroll',placeGuide,{passive:true});
 window.addEventListener('resize',placeGuide);
-get('open-site-guide').onclick = openSiteGuide;
 get('guide-back').onclick = () => {
   guideIndex -= 1;
   renderGuide();
