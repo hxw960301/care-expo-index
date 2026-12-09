@@ -402,6 +402,8 @@ function render() {
   }));
   const emptyMessage = '找不到符合條件的展覽。可以調整日期、地區或主題。';
   get('events').replaceChildren(...(events.length ? monthGroups(events) : [el('p',emptyMessage)]));
+  get('discover-expo').disabled = false;
+  get('discover-status').textContent = '';
 }
 function renderExpoOverview() {
   const today = taipei();
@@ -705,6 +707,23 @@ form.onreset = () => setTimeout(() => {
   render();
 },0);
 get('query').oninput = render;
+get('discover-expo').onclick = () => {
+  const results = get('events');
+  const rows = [...results.querySelectorAll('.event-disclosure')];
+  if (!rows.length) {
+    get('discover-status').textContent = t('目前沒有符合條件的展覽，試試調整搜尋或篩選。');
+    return;
+  }
+  const previous = results.querySelector('.discovered-expo');
+  const choices = rows.length > 1 ? rows.filter(row => row !== previous) : rows;
+  const picked = choices[Math.floor(Math.random()*choices.length)];
+  previous?.classList.remove('discovered-expo');
+  picked.classList.add('discovered-expo');
+  picked.open = true;
+  const summary = picked.querySelector('summary');
+  summary.focus({preventScroll:true});
+  summary.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+};
 get('expo-search').onsubmit = event => {
   event.preventDefault();
   render();

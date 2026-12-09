@@ -65,6 +65,8 @@ const english = {
   "台灣與海外的輔具、長照、遠距醫療及智慧醫療展覽。": "Assistive technology, long-term care, telemedicine and smart healthcare exhibitions in Taiwan and around the world.",
   "展覽搜尋": "Exhibition search",
   "搜尋展覽": "Search exhibitions",
+  "帶我發現一場展": "Surprise me with an exhibition",
+  "目前沒有符合條件的展覽，試試調整搜尋或篩選。": "No exhibitions match. Try adjusting your search or filters.",
   "展覽總覽": "Exhibitions at a glance",
   "進行中及即將舉辦": "Ongoing and upcoming",
   "全部展覽": "All exhibitions",

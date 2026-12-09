@@ -234,6 +234,12 @@ html[data-theme=dark] .event-body .tag {
   inset:7%;background:currentColor;transform:rotate(28deg);
   clip-path:polygon(50% 0,55% 4%,57% 12%,57% 34%,98% 62%,98% 72%,57% 59%,57% 81%,70% 90%,70% 99%,50% 93%,30% 99%,30% 90%,43% 81%,43% 59%,2% 72%,2% 62%,43% 34%,43% 12%,45% 4%);
 }
+.expo-search-row .discover-expo {display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding-inline:.85rem}
+.discover-expo span {font-size:1.25em;line-height:1}
+.discover-expo:disabled {opacity:.55;cursor:default}
+.discover-status {margin:0;color:var(--muted);font-size:.9rem}
+.discover-status:empty {display:none}
+.discovered-expo > .event-summary {scroll-margin-top:1rem;background:var(--panel);box-shadow:inset .2rem 0 var(--text)}
 @media (max-width:34rem) {
   .expo-counts {grid-template-columns:repeat(2,minmax(0,1fr))}
   .expo-counts > div:first-child {grid-column:1 / -1}
