@@ -17,6 +17,14 @@
 </section>
 <div id="exhibition-list" class="exhibition-library">
 <div id="audience-context" class="audience-context" hidden><strong id="audience-label"></strong><button id="change-audience" type="button">切換身分</button></div>
+<section id="expo-overview" class="expo-overview" aria-labelledby="expo-overview-title" hidden>
+  <div class="expo-overview-heading"><h2 id="expo-overview-title">展覽總覽</h2><p>進行中及即將舉辦</p></div>
+  <dl class="expo-counts">
+    <div><dt>全部展覽</dt><dd id="expo-count-total"></dd></div>
+    <div><dt>台灣展覽</dt><dd id="expo-count-taiwan"></dd></div>
+    <div><dt>海外展覽</dt><dd id="expo-count-overseas"></dd></div>
+  </dl>
+</section>
 <form id="expo-search" class="expo-search" role="search" aria-label="展覽搜尋">
 <label for="query">搜尋展覽</label>
 <div class="expo-search-row">

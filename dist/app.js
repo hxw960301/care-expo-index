@@ -374,6 +374,7 @@ function matches(event, query) {
 function render() {
   updateSelectAll();
   if (!data) return;
+  renderExpoOverview();
   const query = get('query').value.trim().toLowerCase();
   const events = data.filter(event => matches(event,query));
   get('results-title').textContent = t(query ? '搜尋結果' : '近期展覽');
@@ -401,6 +402,15 @@ function render() {
   }));
   const emptyMessage = '找不到符合條件的展覽。可以調整日期、地區或主題。';
   get('events').replaceChildren(...(events.length ? monthGroups(events) : [el('p',emptyMessage)]));
+}
+function renderExpoOverview() {
+  const today = taipei();
+  const current = data.filter(event => event.end >= today);
+  const taiwanCount = current.filter(event => event.country === '台灣').length;
+  get('expo-count-total').textContent = current.length;
+  get('expo-count-taiwan').textContent = taiwanCount;
+  get('expo-count-overseas').textContent = current.length-taiwanCount;
+  get('expo-overview').hidden = false;
 }
 function monthGroups(events, myExpos = false) {
   const groups = new Map();

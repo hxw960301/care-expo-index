@@ -193,6 +193,14 @@ html[data-theme=dark] .event-body .tag {
 .footer-links a {display:block;width:max-content;max-width:100%;padding-block:.22rem}
 .footer-bottom {display:flex;justify-content:space-between;align-items:baseline;gap:.65rem 1rem;flex-wrap:wrap;margin-top:1.4rem;padding-top:.8rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 #expo-search, #filters {scroll-margin-top:1rem}
+.expo-overview {margin-bottom:1rem;padding:clamp(.75rem,2vw,1.1rem);border:1px solid var(--line);border-radius:.5rem;background:var(--panel)}
+.expo-overview-heading {display:flex;align-items:baseline;gap:.25rem .8rem;flex-wrap:wrap}
+.expo-overview-heading h2 {margin:0;font-size:1.05rem}
+.expo-overview-heading p {margin:0;color:var(--muted);font-size:.85rem}
+.expo-counts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.65rem 0 0}
+.expo-counts div {padding:.3rem .45rem;border-inline-start:1px solid var(--line);min-width:0}
+.expo-counts dt {color:var(--muted);font-size:.82rem;overflow-wrap:anywhere}
+.expo-counts dd {margin:0;font-size:clamp(1.4rem,3vw,2rem);font-variant-numeric:tabular-nums;font-weight:750;line-height:1.2}
 @media (max-width:34rem) {
   .footer-grid {grid-template-columns:minmax(0,1fr)}
 }
