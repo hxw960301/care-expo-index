@@ -650,6 +650,7 @@ function card(event, myExpos = false) {
   const hours = event.hours ? event.hours.join('–')+(event.last ? localized('（末日 '+event.last.join('–')+'）',' (last day: '+event.last.join('–')+')'):'') : '開放時間待公布';
   const location = [event.country,event.city].filter(Boolean).map(t).join(localized('・',' · '))+(event.venue ? localized('｜',' | ')+t(event.venue) : '');
   const disclosure = el('details',null,'event-disclosure');
+  disclosure.dataset.expoId = event.id;
   const summary = el('summary',null,'event-summary');
   const title = el('span',null,'event-summary-main');
   title.append(el('strong',eventName(event),'event-title'),el('span',location,'event-location'));
@@ -707,6 +708,66 @@ form.onreset = () => setTimeout(() => {
   render();
 },0);
 get('query').oninput = render;
+const trip = get('expo-trip');
+const tripRoute = [...get('trip-route').children];
+let tripIndex = 0;
+let tripDestination;
+let lastTripId;
+
+function tripLink(label, href) {
+  const link = el('a',label);
+  link.href = href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+function renderTrip() {
+  const {event,row} = tripDestination;
+  const stop = get('trip-stop');
+  const last = tripIndex === tripRoute.length-1;
+  tripRoute.forEach((item,index) => {
+    if (index === tripIndex) item.setAttribute('aria-current','step');
+    else item.removeAttribute('aria-current');
+  });
+  get('trip-title').textContent = eventName(event);
+  get('trip-back').disabled = tripIndex === 0;
+  get('trip-next').textContent = t(last ? '回到展覽詳情' : '下一站');
+  if (tripIndex === 0) {
+    stop.replaceChildren(el('p',row.querySelector('.event-location').textContent,'trip-location'),el('p',row.querySelector('.date').textContent));
+  } else if (tripIndex === 1) {
+    const overview = row.querySelector('.event-overview p').textContent;
+    stop.replaceChildren(el('p',overview));
+  } else {
+    const mapQuery = [event.venue,event.city,event.country].filter(Boolean).map(value => english[value] || value).join(', ');
+    const links = el('div',null,'trip-links');
+    links.append(
+      tripLink('在地圖上查看 ↗','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapQuery)),
+      tripLink(entryLinks[event.id]?.visitor ? '查看官方參觀資訊 ↗' : '前往展覽官網 ↗',entryLinks[event.id]?.visitor || event.url)
+    );
+    stop.replaceChildren();
+    if (event.hours) stop.append(el('p',localized('開放時段 ','Opening hours ')+row.querySelector('.event-body > p').textContent));
+    stop.append(el('p',localized('出發前，請到官網確認入場方式與最新場館資訊。','Before you go, check the organizer’s website for entry requirements and venue details.')),links);
+  }
+}
+get('trip-back').onclick = () => {
+  tripIndex -= 1;
+  renderTrip();
+  if (tripIndex === 0) get('trip-next').focus();
+};
+get('trip-next').onclick = () => {
+  if (tripIndex < tripRoute.length-1) {
+    tripIndex += 1;
+    renderTrip();
+    return;
+  }
+  const {row} = tripDestination;
+  trip.close();
+  row.classList.add('discovered-expo');
+  row.open = true;
+  const summary = row.querySelector('summary');
+  summary.focus({preventScroll:true});
+  summary.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+};
 get('discover-expo').onclick = () => {
   const results = get('events');
   const rows = [...results.querySelectorAll('.event-disclosure')];
@@ -714,15 +775,20 @@ get('discover-expo').onclick = () => {
     get('discover-status').textContent = t('目前沒有符合條件的展覽，試試調整搜尋或篩選。');
     return;
   }
-  const previous = results.querySelector('.discovered-expo');
-  const choices = rows.length > 1 ? rows.filter(row => row !== previous) : rows;
-  const picked = choices[Math.floor(Math.random()*choices.length)];
-  previous?.classList.remove('discovered-expo');
-  picked.classList.add('discovered-expo');
-  picked.open = true;
-  const summary = picked.querySelector('summary');
-  summary.focus({preventScroll:true});
-  summary.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  const choices = rows.length > 1 ? rows.filter(row => row.dataset.expoId !== lastTripId) : rows;
+  const row = choices[Math.floor(Math.random()*choices.length)];
+  const event = data.find(event => event.id === row.dataset.expoId);
+  results.querySelector('.discovered-expo')?.classList.remove('discovered-expo');
+  lastTripId = event.id;
+  tripDestination = {event,row};
+  tripIndex = 0;
+  const cover = get('trip-cover');
+  cover.hidden = !event.image;
+  cover.onerror = () => {cover.hidden = true;};
+  if (event.image) cover.src = event.image;
+  else cover.removeAttribute('src');
+  renderTrip();
+  trip.showModal();
 };
 get('expo-search').onsubmit = event => {
   event.preventDefault();
