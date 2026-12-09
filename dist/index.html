@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>展覽索引｜台灣與海外展覽</title><link rel="stylesheet" href="style.css"><script defer src="i18n.js"></script><script defer src="app.js"></script>
-<header><nav aria-label="主導覽"><a class="brand" href="#">展覽索引</a><div class="tools"><a href="#my-expos" id="my-expos-link">我的展覽</a><a href="#help">幫助中心</a><button id="language" type="button" lang="en">English</button><button id="size" type="button">Aa</button><button id="theme" type="button">切換深淺模式</button></div></nav></header>
+<header><nav aria-label="主導覽"><a class="brand" href="#">展覽索引</a><div class="tools"><button id="open-site-guide" type="button" aria-haspopup="dialog">網站導覽</button><a href="#my-expos" id="my-expos-link">我的展覽</a><a href="#help">幫助中心</a><button id="language" type="button" lang="en">English</button><button id="size" type="button">Aa</button><button id="theme" type="button">切換深淺模式</button></div></nav></header>
 <main>
 <section id="browse">
 <section class="browse-hero" aria-labelledby="browse-title">
@@ -49,4 +49,10 @@
 <div id="my-expos-list" aria-live="polite">載入展覽資訊中…</div>
 </section>
 <section id="help" hidden><div class="intro"><a href="#">返回展覽列表</a><h1>幫助中心</h1><label class="search">搜尋說明<input id="help-query" type="search" placeholder="試試搜尋：海外展、日期篩選、報名"></label></div><div id="help-notice" hidden></div><div id="help-content"></div></section>
-</main><footer>展覽索引 · 展期與入場資訊以主辦單位公告為準</footer></html>
+</main>
+<dialog id="site-guide" aria-labelledby="guide-title">
+<div class="guide-header"><h2 id="guide-title">網站導覽</h2><form method="dialog"><button id="guide-close" type="submit" aria-label="關閉導覽">×</button></form></div>
+<div class="guide-content" aria-live="polite"><p id="guide-progress"></p><h3 id="guide-step-title"></h3><p id="guide-description"></p></div>
+<div class="guide-actions"><button id="guide-back" type="button">上一步</button><button id="guide-next" type="button" class="primary">下一步</button></div>
+</dialog>
+<footer>展覽索引 · 展期與入場資訊以主辦單位公告為準</footer></html>

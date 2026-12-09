@@ -174,3 +174,11 @@ html[data-theme=dark] .event-body .tag {
   .event-summary .date {grid-column:1}
   .event-summary::after {grid-column:2}
 }
+
+#site-guide {width:min(32rem,calc(100% - 2rem));max-height:calc(100% - 2rem);padding:1.15rem;border:1px solid var(--line);border-radius:.75rem;background:var(--panel);color:var(--text)}
+#site-guide::backdrop {background:#0009}
+.guide-header,.guide-actions {display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+.guide-header h2,.guide-content h3 {margin:0}
+.guide-content {padding-block:.8rem 1.15rem}
+.guide-content p {margin:.35rem 0;color:var(--muted)}
+.guide-actions button:disabled {opacity:.55;cursor:default}

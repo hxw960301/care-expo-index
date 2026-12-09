@@ -102,6 +102,60 @@ function route() {
   }
   document.title = t(help ? '幫助中心｜展覽索引' : myExpos ? '我的展覽｜展覽索引' : '展覽索引｜台灣與海外展覽');
 }
+const guideSteps = [
+  [
+    ['選擇參展或參觀','Choose how to attend'],
+    ['在首頁選「廠商參展」或「一般民眾參觀」。展覽有提供對應的官方連結時，點開展覽就能前往。','Choose Exhibitor or Visitor on the homepage. Open an exhibition to find the relevant official link when available.']
+  ],
+  [
+    ['搜尋與篩選展覽','Search and filter'],
+    ['輸入展名、主題、國家、城市或場館。再用「條件篩選」依地區、日期、時段或主題縮小範圍。','Search by name, topic, country, city, or venue. Use filters to narrow results by location, dates, opening hours, or topic.']
+  ],
+  [
+    ['查看展覽詳情','View exhibition details'],
+    ['清單上可以直接看到日期、地點和主題。點開任一列，即可閱讀展覽簡介與查看官方連結。','The list shows dates, locations, and topics. Open a row to read the overview and find the official website.']
+  ],
+  [
+    ['收藏到我的展覽','Save to My Exhibitions'],
+    ['在展覽詳情按「想參加」，再到上方「我的展覽」，就能用月曆或列表查看已收藏的場次。','Select Interested in the exhibition details, then open My Exhibitions to find your saved events in a calendar or list.']
+  ]
+];
+const guide = get('site-guide');
+let guideIndex = 0;
+function renderGuide() {
+  const [title,description] = guideSteps[guideIndex];
+  const last = guideIndex === guideSteps.length-1;
+  const name = localized('網站導覽','Site Guide');
+  get('open-site-guide').textContent = name;
+  get('guide-title').textContent = name;
+  get('guide-close').setAttribute('aria-label',localized('關閉導覽','Close guide'));
+  get('guide-progress').textContent = (guideIndex+1)+' / '+guideSteps.length;
+  get('guide-step-title').textContent = localized(...title);
+  get('guide-description').textContent = localized(...description);
+  get('guide-back').textContent = localized('上一步','Back');
+  get('guide-back').disabled = guideIndex === 0;
+  get('guide-next').textContent = last ? localized('完成','Done') : localized('下一步','Next');
+}
+get('open-site-guide').onclick = () => {
+  guideIndex = 0;
+  renderGuide();
+  guide.showModal();
+};
+get('guide-back').onclick = () => {
+  guideIndex -= 1;
+  renderGuide();
+  if (guideIndex === 0) get('guide-next').focus();
+};
+get('guide-next').onclick = () => {
+  if (guideIndex === guideSteps.length-1) {
+    guide.close();
+    return;
+  }
+  guideIndex += 1;
+  renderGuide();
+};
+renderGuide();
+
 const languageButton = get('language');
 function updateLanguageButton() {
   languageButton.textContent = localized('English','繁體中文');
@@ -112,6 +166,7 @@ languageButton.onclick = () => {
   language = localized('en','zh-Hant');
   localStorage.setItem('expo-language',language);
   translateInterface();
+  renderGuide();
   updateLanguageButton();
   updateTextSize();
   updateAudience();
