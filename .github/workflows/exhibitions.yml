@@ -32,6 +32,20 @@ jobs:
             git commit -m '更新官方展覽資料'
             git push origin HEAD:main
           fi
+      - name: 發送展覽資料到私人網站
+        if: vars.EXPO_SITE_SYNC == 'true'
+        env:
+          EXPO_SYNC_SECRET: ${{ secrets.EXPO_SYNC_SECRET }}
+          EXPO_SITE_ACCESS: ${{ secrets.EXPO_SITE_ACCESS }}
+        run: |
+          test -n "$EXPO_SYNC_SECRET" && test -n "$EXPO_SITE_ACCESS"
+          curl --fail-with-body --silent --show-error --retry 2 --max-time 30 \
+            --request PUT \
+            --header "Authorization: Bearer $EXPO_SYNC_SECRET" \
+            --header "OAI-Sites-Authorization: Bearer $EXPO_SITE_ACCESS" \
+            --header 'Content-Type: application/json' \
+            --data-binary @dist/events.json \
+            'https://care-expo-index.hxw960301.chatgpt.site/api/exhibitions'
       - uses: actions/upload-pages-artifact@v3
         if: vars.PUBLISH_PAGES == 'true'
         with:
