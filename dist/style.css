@@ -49,15 +49,15 @@ html{scrollbar-gutter:stable}
 .hero-scope, .hero-description {margin: 0; color: var(--hero-muted)}
 .hero-scope {font-size: .95rem; letter-spacing: .08em}
 .hero-copy h1 {
-  max-inline-size: 9em;
   margin-block: .55rem 1rem;
-  font-size: clamp(2.45rem, 6.1vw, 5.7rem);
-  line-height: 1.05;
-  letter-spacing: -.045em;
+  font-size: clamp(2.25rem, 5.2vw, 4.6rem);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -.015em;
   text-wrap: balance;
 }
-html[lang="en"] .hero-copy h1 {max-inline-size: 12ch; font-size: clamp(2.25rem, 5.7vw, 5.2rem)}
-.hero-description {max-inline-size: 28ch; font-size: 1.05rem}
+html[lang="en"] .hero-copy h1 {font-size: clamp(2rem, 4.4vw, 3.9rem)}
+.hero-description {max-inline-size: 24em; font-size: 1.05rem; text-wrap: pretty}
 .hero-browse {
   display: inline-flex;
   align-items: center;
@@ -114,7 +114,6 @@ html[lang="en"] .hero-copy h1 {max-inline-size: 12ch; font-size: clamp(2.25rem, 
 #results-title {scroll-margin-top: 1rem}
 @media (max-width: 54rem) {
   .browse-hero {grid-template-columns: minmax(0, 1fr); gap: 1.5rem; min-height: auto}
-  .hero-copy h1, html[lang="en"] .hero-copy h1 {max-inline-size: 16ch}
 }
 @media (max-width: 26rem) {
   .browse-hero {padding: 1rem; border-radius: .85rem}
