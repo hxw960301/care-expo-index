@@ -403,25 +403,34 @@ function render() {
   }));
   const emptyMessage = '找不到符合條件的展覽。可以調整日期、地區或主題。';
   get('events').replaceChildren(...(events.length ? monthGroups(events) : [el('p',emptyMessage)]));
-  get('events').querySelectorAll('.event').forEach((article,index) => {
-    article.hidden = index >= 8;
-  });
-  updateExhibitionVisibility();
+  showExhibitionPage(1);
   get('discover-expo').disabled = false;
 }
-function updateExhibitionVisibility() {
+const exhibitionsPerPage = 8;
+let exhibitionPage = 1;
+function showExhibitionPage(page, focusResults = false) {
   const results = get('events');
+  const articles = results.querySelectorAll('.event');
+  const pageCount = Math.max(1,Math.ceil(articles.length/exhibitionsPerPage));
+  exhibitionPage = Math.max(1,Math.min(page,pageCount));
+  const start = (exhibitionPage-1)*exhibitionsPerPage;
+  articles.forEach((article,index) => {
+    article.hidden = index < start || index >= start+exhibitionsPerPage;
+  });
   for (const month of results.querySelectorAll('.event-month')) {
     month.hidden = !month.querySelector('.event:not([hidden])');
   }
-  get('show-more-expos').hidden = !results.querySelector('.event[hidden]');
+  get('expo-pagination').hidden = pageCount === 1;
+  get('expo-prev-page').disabled = exhibitionPage === 1;
+  get('expo-next-page').disabled = exhibitionPage === pageCount;
+  get('expo-page-status').textContent = localized(
+    '第 '+exhibitionPage+' 頁，共 '+pageCount+' 頁',
+    'Page '+exhibitionPage+' of '+pageCount
+  );
+  if (focusResults) get('results-title').focus();
 }
-get('show-more-expos').onclick = () => {
-  const next = [...get('events').querySelectorAll('.event[hidden]')].slice(0,8);
-  for (const article of next) article.hidden = false;
-  updateExhibitionVisibility();
-  next[0]?.querySelector('summary').focus();
-};
+get('expo-prev-page').onclick = () => showExhibitionPage(exhibitionPage-1,true);
+get('expo-next-page').onclick = () => showExhibitionPage(exhibitionPage+1,true);
 function renderExpoOverview() {
   const today = taipei();
   const current = data.filter(event => event.end >= today);
@@ -789,8 +798,9 @@ get('trip-save').onclick = () => {
 get('trip-details').onclick = () => {
   const {row} = tripDestination;
   trip.close();
-  row.closest('.event').hidden = false;
-  updateExhibitionVisibility();
+  const index = [...get('events').querySelectorAll('.event')].indexOf(row.closest('.event'));
+  if (index < 0) return;
+  showExhibitionPage(Math.floor(index/exhibitionsPerPage)+1);
   row.classList.add('discovered-expo');
   row.open = true;
   const summary = row.querySelector('summary');
