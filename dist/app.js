@@ -769,7 +769,8 @@ get('trip-next').onclick = () => {
   summary.focus({preventScroll:true});
   summary.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
 };
-get('discover-expo').onclick = () => {
+get('discover-expo').onclick = async () => {
+  if (document.querySelector('.page-flight')) return;
   const results = get('events');
   const rows = [...results.querySelectorAll('.event-disclosure')];
   if (!rows.length) {
@@ -789,6 +790,22 @@ get('discover-expo').onclick = () => {
   if (event.image) cover.src = event.image;
   else cover.removeAttribute('src');
   renderTrip();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const button = get('discover-expo').getBoundingClientRect();
+    const aircraft = el('span',null,'page-flight count-icon count-icon-plane');
+    aircraft.setAttribute('aria-hidden','true');
+    aircraft.style.left = button.left+button.width/2+'px';
+    aircraft.style.top = button.top+button.height/2+'px';
+    document.body.append(aircraft);
+    const takeoff = aircraft.animate([
+      {left:aircraft.style.left,top:aircraft.style.top,transform:'translate(-50%,-50%) rotate(12deg) scale(.45)',opacity:0,offset:0},
+      {left:'24vw',top:'66vh',transform:'translate(-50%,-50%) rotate(-10deg) scale(.85)',opacity:1,offset:.3},
+      {left:'64vw',top:'21vh',transform:'translate(-50%,-50%) rotate(-18deg) scale(1.15)',opacity:1,offset:.72},
+      {left:'108vw',top:'11vh',transform:'translate(-50%,-50%) rotate(-4deg) scale(.75)',opacity:0,offset:1}
+    ],{duration:1150,easing:'ease-in-out'});
+    try { await takeoff.finished; } finally { aircraft.remove(); }
+  }
+  if (get('browse').hidden || !row.isConnected) return;
   trip.showModal();
 };
 get('expo-search').onsubmit = event => {
