@@ -69,9 +69,12 @@
   <header class="trip-header"><p>展覽小旅行</p><form method="dialog"><button type="submit" aria-label="關閉小旅行">×</button></form></header>
   <img id="trip-cover" alt="" hidden>
   <div class="trip-content">
-    <ol id="trip-route" class="trip-route" aria-label="小旅行路線">
-      <li>抵達目的地</li><li>展場亮點</li><li>規劃參觀</li>
-    </ol>
+    <div id="trip-flight" class="trip-flight" data-stop="0">
+      <span class="trip-aircraft count-icon count-icon-plane" aria-hidden="true"></span>
+      <ol id="trip-route" class="trip-route" aria-label="小旅行路線">
+        <li>抵達目的地</li><li>展場亮點</li><li>規劃參觀</li>
+      </ol>
+    </div>
     <h2 id="trip-title"></h2>
     <div id="trip-stop" aria-live="polite"></div>
     <div class="trip-controls">

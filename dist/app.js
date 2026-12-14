@@ -725,6 +725,7 @@ function renderTrip() {
   const {event,row} = tripDestination;
   const stop = get('trip-stop');
   const last = tripIndex === tripRoute.length-1;
+  get('trip-flight').dataset.stop = tripIndex;
   tripRoute.forEach((item,index) => {
     if (index === tripIndex) item.setAttribute('aria-current','step');
     else item.removeAttribute('aria-current');

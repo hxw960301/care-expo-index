@@ -247,9 +247,19 @@ html[data-theme=dark] .event-body .tag {
 #trip-cover:not([hidden]) {display:block;width:100%;height:clamp(5rem,24vh,11rem);object-fit:contain;background:var(--panel)}
 .trip-content {padding:clamp(.8rem,3.5vw,1.5rem)}
 .trip-content h2 {margin:.9rem 0 .35rem;line-height:1.3;font-size:clamp(1.3rem,4vw,1.85rem);overflow-wrap:anywhere}
-.trip-route {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;list-style:none;margin:0;padding:0}
-.trip-route li {border-top:2px solid var(--line);padding-top:.4rem;font-size:.82rem;color:var(--muted)}
-.trip-route li[aria-current="step"] {border-color:var(--text);color:var(--text);font-weight:750}
+.trip-flight {--flight-position:16.6667%;position:relative;padding-top:2.65rem}
+.trip-flight[data-stop="1"] {--flight-position:50%}
+.trip-flight[data-stop="2"] {--flight-position:83.3333%}
+.trip-flight::before {content:"";position:absolute;inset:1.2rem 16.6667% auto;border-top:2px dashed var(--muted)}
+.trip-aircraft.count-icon {position:absolute;z-index:1;top:0;left:var(--flight-position);width:2.5rem;height:2.5rem;transform:translateX(-50%);border:1px solid var(--line);border-radius:50%;background:var(--text);color:var(--bg);transition:left .6s ease-in-out}
+.trip-aircraft.count-icon-plane::before {inset:23%;transform:rotate(65deg)}
+.trip-route {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.trip-route li {position:relative;padding:.15rem .25rem;font-size:.82rem;color:var(--muted);text-align:center;overflow-wrap:anywhere}
+.trip-route li::before {content:"";position:absolute;top:-1.65rem;left:50%;width:.5rem;height:.5rem;transform:translateX(-50%);border:1px solid var(--muted);border-radius:50%;background:var(--bg)}
+.trip-route li[aria-current="step"] {color:var(--text);font-weight:750}
+@media (prefers-reduced-motion:reduce) {
+  .trip-aircraft.count-icon {transition:none}
+}
 #trip-stop p {margin:.35rem 0;color:var(--muted);overflow-wrap:anywhere}
 #trip-stop .trip-location {color:var(--text)}
 .trip-links,.trip-controls {display:flex;gap:.55rem 1rem;flex-wrap:wrap}
