@@ -403,8 +403,25 @@ function render() {
   }));
   const emptyMessage = '找不到符合條件的展覽。可以調整日期、地區或主題。';
   get('events').replaceChildren(...(events.length ? monthGroups(events) : [el('p',emptyMessage)]));
+  get('events').querySelectorAll('.event').forEach((article,index) => {
+    article.hidden = index >= 8;
+  });
+  updateExhibitionVisibility();
   get('discover-expo').disabled = false;
 }
+function updateExhibitionVisibility() {
+  const results = get('events');
+  for (const month of results.querySelectorAll('.event-month')) {
+    month.hidden = !month.querySelector('.event:not([hidden])');
+  }
+  get('show-more-expos').hidden = !results.querySelector('.event[hidden]');
+}
+get('show-more-expos').onclick = () => {
+  const next = [...get('events').querySelectorAll('.event[hidden]')].slice(0,8);
+  for (const article of next) article.hidden = false;
+  updateExhibitionVisibility();
+  next[0]?.querySelector('summary').focus();
+};
 function renderExpoOverview() {
   const today = taipei();
   const current = data.filter(event => event.end >= today);
@@ -772,6 +789,8 @@ get('trip-save').onclick = () => {
 get('trip-details').onclick = () => {
   const {row} = tripDestination;
   trip.close();
+  row.closest('.event').hidden = false;
+  updateExhibitionVisibility();
   row.classList.add('discovered-expo');
   row.open = true;
   const summary = row.querySelector('summary');
