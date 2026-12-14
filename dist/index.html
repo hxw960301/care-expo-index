@@ -32,7 +32,6 @@
 <button class="primary" type="submit">搜尋</button>
 <button id="discover-expo" class="discover-expo" type="button" aria-haspopup="dialog" disabled><span aria-hidden="true">✧</span> 展覽小旅行</button>
 </div>
-<p id="discover-status" class="discover-status" role="status"></p>
 </form>
 <div class="layout"><details id="filters"><summary>條件篩選</summary><form id="filter-form">
 <fieldset><legend>地區</legend>
@@ -65,6 +64,15 @@
 <div class="guide-content" aria-live="polite"><p id="guide-progress"></p><h3 id="guide-step-title"></h3><p id="guide-description"></p></div>
 <div class="guide-actions"><button id="guide-back" type="button">上一步</button><button id="guide-next" type="button" class="primary">下一步</button></div>
 </div></dialog>
+<dialog id="trip-boarding" aria-labelledby="trip-boarding-title">
+  <header class="trip-header"><h2 id="trip-boarding-title">想飛去哪裡？</h2><form method="dialog"><button type="submit" aria-label="關閉小旅行">×</button></form></header>
+  <div class="trip-content trip-choices">
+    <button type="button" data-destination="taiwan">台灣</button>
+    <button type="button" data-destination="overseas">海外</button>
+    <button type="button" data-destination="any">隨機出發</button>
+    <p id="trip-boarding-status" role="status"></p>
+  </div>
+</dialog>
 <dialog id="expo-trip" aria-labelledby="trip-title">
   <header class="trip-header"><p>展覽小旅行</p><form method="dialog"><button type="submit" aria-label="關閉小旅行">×</button></form></header>
   <img id="trip-cover" alt="" hidden>
@@ -72,14 +80,16 @@
     <div id="trip-flight" class="trip-flight" data-stop="0">
       <span class="trip-aircraft count-icon count-icon-plane" aria-hidden="true"></span>
       <ol id="trip-route" class="trip-route" aria-label="小旅行路線">
-        <li>抵達目的地</li><li>展場亮點</li><li>規劃參觀</li>
+        <li><button type="button">抵達目的地</button></li>
+        <li><button type="button">展場亮點</button></li>
+        <li><button type="button">規劃參觀</button></li>
       </ol>
     </div>
     <h2 id="trip-title"></h2>
     <div id="trip-stop" aria-live="polite"></div>
     <div class="trip-controls">
-      <button id="trip-back" type="button">上一站</button>
-      <button id="trip-next" class="primary" type="button"></button>
+      <button id="trip-save" type="button">收藏這一站</button>
+      <button id="trip-details" class="primary" type="button">回到展覽詳情</button>
     </div>
   </div>
 </dialog>

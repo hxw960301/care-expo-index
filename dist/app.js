@@ -48,6 +48,7 @@ let audience;
 let showHelp;
 let active = new URLSearchParams();
 const saved = new Set(JSON.parse(localStorage.getItem('expo-saved') || '[]'));
+const tripStamps = new Set(JSON.parse(localStorage.getItem('expo-trip-stamps') || '[]'));
 let savedView = 'calendar';
 let calendarMonth;
 let selectedDay;
@@ -403,7 +404,6 @@ function render() {
   const emptyMessage = '找不到符合條件的展覽。可以調整日期、地區或主題。';
   get('events').replaceChildren(...(events.length ? monthGroups(events) : [el('p',emptyMessage)]));
   get('discover-expo').disabled = false;
-  get('discover-status').textContent = '';
 }
 function renderExpoOverview() {
   const today = taipei();
@@ -576,7 +576,10 @@ function eventActions(event, myExpos, link) {
   }
   showMark();
   mark.onclick = () => {
-    if (saved.has(event.id)) saved.delete(event.id);
+    if (saved.has(event.id)) {
+      saved.delete(event.id);
+      if (tripStamps.delete(event.id)) localStorage.setItem('expo-trip-stamps',JSON.stringify([...tripStamps]));
+    }
     else saved.add(event.id);
     localStorage.setItem('expo-saved',JSON.stringify([...saved]));
     showMark();
@@ -660,6 +663,7 @@ function card(event, myExpos = false) {
     title.append(topics);
   }
   summary.append(title,el('span',range,'date'));
+  if (myExpos && tripStamps.has(event.id)) title.append(el('span','✈ 旅行印章','trip-stamp'));
   body.append(cover,el('p',hours));
   const tags = el('div',null,'tags');
   for (const topic of event.topics) {
@@ -709,6 +713,7 @@ form.onreset = () => setTimeout(() => {
 },0);
 get('query').oninput = render;
 const trip = get('expo-trip');
+const boarding = get('trip-boarding');
 const tripRoute = [...get('trip-route').children];
 let tripIndex = 0;
 let tripDestination;
@@ -724,15 +729,15 @@ function tripLink(label, href) {
 function renderTrip() {
   const {event,row} = tripDestination;
   const stop = get('trip-stop');
-  const last = tripIndex === tripRoute.length-1;
   get('trip-flight').dataset.stop = tripIndex;
   tripRoute.forEach((item,index) => {
-    if (index === tripIndex) item.setAttribute('aria-current','step');
-    else item.removeAttribute('aria-current');
+    const button = item.firstElementChild;
+    if (index === tripIndex) button.setAttribute('aria-current','step');
+    else button.removeAttribute('aria-current');
   });
   get('trip-title').textContent = eventName(event);
-  get('trip-back').disabled = tripIndex === 0;
-  get('trip-next').textContent = t(last ? '回到展覽詳情' : '下一站');
+  get('trip-save').disabled = saved.has(event.id) && tripStamps.has(event.id);
+  get('trip-save').textContent = t(get('trip-save').disabled ? '已收藏・取得旅行印章' : '收藏這一站');
   if (tripIndex === 0) {
     stop.replaceChildren(el('p',row.querySelector('.event-location').textContent,'trip-location'),el('p',row.querySelector('.date').textContent));
   } else if (tripIndex === 1) {
@@ -750,17 +755,21 @@ function renderTrip() {
     stop.append(el('p',localized('出發前，請到官網確認入場方式與最新場館資訊。','Before you go, check the organizer’s website for entry requirements and venue details.')),links);
   }
 }
-get('trip-back').onclick = () => {
-  tripIndex -= 1;
-  renderTrip();
-  if (tripIndex === 0) get('trip-next').focus();
-};
-get('trip-next').onclick = () => {
-  if (tripIndex < tripRoute.length-1) {
-    tripIndex += 1;
+tripRoute.forEach((item,index) => {
+  item.firstElementChild.onclick = () => {
+    tripIndex = index;
     renderTrip();
-    return;
-  }
+  };
+});
+get('trip-save').onclick = () => {
+  const {event,row} = tripDestination;
+  if (!saved.has(event.id)) row.querySelector('.event-actions button[aria-pressed]').click();
+  tripStamps.add(event.id);
+  localStorage.setItem('expo-trip-stamps',JSON.stringify([...tripStamps]));
+  renderTrip();
+  get('trip-details').focus();
+};
+get('trip-details').onclick = () => {
   const {row} = tripDestination;
   trip.close();
   row.classList.add('discovered-expo');
@@ -769,17 +778,29 @@ get('trip-next').onclick = () => {
   summary.focus({preventScroll:true});
   summary.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
 };
-get('discover-expo').onclick = async () => {
+get('discover-expo').onclick = () => {
+  if (document.querySelector('.page-flight')) return;
+  get('trip-boarding-status').textContent = '';
+  boarding.showModal();
+};
+boarding.querySelectorAll('[data-destination]').forEach(button => {
+  button.onclick = () => startTrip(button.dataset.destination);
+});
+async function startTrip(destination) {
   if (document.querySelector('.page-flight')) return;
   const results = get('events');
-  const rows = [...results.querySelectorAll('.event-disclosure')];
+  const rows = [...results.querySelectorAll('.event-disclosure')].filter(row => {
+    const event = data.find(event => event.id === row.dataset.expoId);
+    return destination === 'any' || (event.country === '台灣' ? destination === 'taiwan' : destination === 'overseas');
+  });
   if (!rows.length) {
-    get('discover-status').textContent = t('目前沒有符合條件的展覽，試試調整搜尋或篩選。');
+    get('trip-boarding-status').textContent = t('目前沒有符合條件的展覽，試試調整搜尋或篩選。');
     return;
   }
   const choices = rows.length > 1 ? rows.filter(row => row.dataset.expoId !== lastTripId) : rows;
   const row = choices[Math.floor(Math.random()*choices.length)];
   const event = data.find(event => event.id === row.dataset.expoId);
+  boarding.close();
   results.querySelector('.discovered-expo')?.classList.remove('discovered-expo');
   lastTripId = event.id;
   tripDestination = {event,row};
@@ -807,7 +828,7 @@ get('discover-expo').onclick = async () => {
   }
   if (get('browse').hidden || !row.isConnected) return;
   trip.showModal();
-};
+}
 get('expo-search').onsubmit = event => {
   event.preventDefault();
   render();
