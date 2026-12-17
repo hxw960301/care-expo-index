@@ -439,6 +439,11 @@ function renderExpoOverview() {
   get('expo-count-taiwan').textContent = taiwanCount;
   get('expo-count-overseas').textContent = current.length-taiwanCount;
   get('expo-overview').hidden = false;
+  const latest = data.map(event => event.checkedAt || event.checked).filter(Boolean).sort().at(-1);
+  const display = latest?.includes('T')
+    ? new Intl.DateTimeFormat(localized('zh-TW','en-GB'),{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Taipei'}).format(new Date(latest))+localized('（台灣時間）',' (Taipei time)')
+    : latest;
+  get('expo-updated').textContent = display ? localized('資料最後更新時間 ','Data last updated ')+display : '';
 }
 function monthGroups(events, myExpos = false) {
   const groups = new Map();
@@ -688,6 +693,7 @@ function card(event, myExpos = false) {
     for (const topic of event.topics) topics.append(el('span',topic,'event-summary-topic'));
     title.append(topics);
   }
+  if (event.checkMode === 'manual') title.append(el('small',localized('人工核對','Manually checked'),'event-checked'));
   summary.append(title,el('span',range,'date'));
   if (myExpos && tripStamps.has(event.id)) title.append(el('span','✈ 旅行印章','trip-stamp'));
   body.append(cover,el('p',hours));

@@ -196,6 +196,8 @@ html[data-theme=dark] .event-body .tag {
 .expo-overview-heading {display:flex;align-items:baseline;justify-content:space-between;gap:.25rem 1rem;flex-wrap:wrap}
 .expo-overview-heading h2 {margin:0;font-size:1.18rem;letter-spacing:.025em}
 .expo-overview-heading p {margin:0;color:var(--muted);font-size:.85rem}
+#expo-updated {margin:.25rem 0 0;color:var(--muted);font-size:.83rem}
+#expo-updated:empty {display:none}
 .expo-counts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.65rem,2vw,1rem);margin:.8rem 0 0}
 .expo-counts > div {
   display:grid;

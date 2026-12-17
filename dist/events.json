@@ -22,7 +22,8 @@
       "09:30",
       "16:30"
     ],
-    "checked": "2026-12-07"
+    "checked": "2026-12-07",
+    "checkMode": "manual"
   },
   {
     "id": "healthy-aging",
@@ -38,7 +39,8 @@
       "智慧醫療"
     ],
     "url": "https://www.taiwan-healthcare.org/hats/zh/exhibit.php",
-    "checked": "2026-12-07"
+    "checked": "2026-12-07",
+    "checkMode": "manual"
   },
   {
     "id": "china-aid",
@@ -54,7 +56,8 @@
       "長照"
     ],
     "url": "https://www.china-aid.com/exhibitor-faqs",
-    "checked": "2026-12-07"
+    "checked": "2026-12-07",
+    "checkMode": "manual"
   },
   {
     "id": "hcr-tokyo",
@@ -71,7 +74,8 @@
       "長照"
     ],
     "url": "https://hcr.or.jp/en/information/77",
-    "checked": "2026-12-07"
+    "checked": "2026-12-07",
+    "checkMode": "manual"
   },
   {
     "id": "rehab-karlsruhe",
@@ -87,7 +91,8 @@
       "長照"
     ],
     "url": "https://www.rehab-karlsruhe.com/en/",
-    "checked": "2026-12-07"
+    "checked": "2026-12-07",
+    "checkMode": "manual"
   },
   {
     "id": "dmea",
@@ -111,7 +116,8 @@
       "10:00",
       "16:00"
     ],
-    "checked": "2026-12-07"
+    "checked": "2026-12-07",
+    "checkMode": "manual"
   },
   {
     "id": "hospitalar",
@@ -130,7 +136,8 @@
       "11:00",
       "20:00"
     ],
-    "checked": "2026-12-07"
+    "checked": "2026-12-07",
+    "checkMode": "manual"
   },
   {
     "id": "ahw",
@@ -155,7 +162,8 @@
       "08:30",
       "16:00"
     ],
-    "checked": "2026-12-07"
+    "checked": "2026-12-07",
+    "checkMode": "manual"
   },
   {
     "id": "atsa-hobart",
@@ -170,7 +178,8 @@
       "輔具"
     ],
     "url": "https://atsa.org.au/",
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "checkMode": "auto"
   },
   {
     "id": "atsa-perth",
@@ -185,7 +194,8 @@
       "輔具"
     ],
     "url": "https://atsa.org.au/",
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "checkMode": "auto"
   },
   {
     "id": "atsa-melbourne",
@@ -200,7 +210,8 @@
       "輔具"
     ],
     "url": "https://atsa.org.au/",
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "checkMode": "auto"
   },
   {
     "id": "whx-dubai",
@@ -212,10 +223,12 @@
     "city": "杜拜",
     "venue": "Dubai Exhibition Centre、Dubai World Trade Centre",
     "topics": [
+      "遠距醫療",
       "智慧醫療"
     ],
     "url": "https://www.worldhealthexpo.com/events/healthcare/dubai/",
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "checkMode": "auto"
   },
   {
     "id": "whx-tech",
@@ -231,7 +244,8 @@
       "智慧醫療"
     ],
     "url": "https://www.worldhealthexpo.com/events/healthcare/tech/",
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "checkMode": "auto"
   },
   {
     "id": "care-xpo",
@@ -250,7 +264,8 @@
       "09:00",
       "17:00"
     ],
-    "checked": "2026-12-07"
+    "checked": "2026-12-07",
+    "checkMode": "manual"
   },
   {
     "id": "kimes",
@@ -265,7 +280,8 @@
       "智慧醫療"
     ],
     "url": "https://www.kimes.kr/eng/",
-    "checked": "2026-12-07"
+    "checked": "2026-12-07",
+    "checkMode": "manual"
   },
   {
     "id": "medical-india",
@@ -280,7 +296,8 @@
       "智慧醫療"
     ],
     "url": "https://www.medicalfair-india.com/",
-    "checked": "2026-12-07"
+    "checked": "2026-12-07",
+    "checkMode": "manual"
   },
   {
     "id": "whx-jakarta",
@@ -295,7 +312,8 @@
       "智慧醫療"
     ],
     "url": "https://www.worldhealthexpo.com/events/healthcare/jakarta/",
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "checkMode": "auto"
   },
   {
     "id": "whx-lagos",
@@ -310,7 +328,8 @@
       "智慧醫療"
     ],
     "url": "https://www.worldhealthexpo.com/events/healthcare/lagos/",
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "checkMode": "auto"
   },
   {
     "id": "whx-miami",
@@ -325,7 +344,8 @@
       "智慧醫療"
     ],
     "url": "https://www.worldhealthexpo.com/events/healthcare/miami/",
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "checkMode": "auto"
   },
   {
     "id": "whx-osaka",
@@ -340,7 +360,8 @@
       "智慧醫療"
     ],
     "url": "https://www.worldhealthexpo.com/events/healthcare/japan/",
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "checkMode": "auto"
   },
   {
     "id": "whx-kuala-lumpur",
@@ -355,7 +376,8 @@
       "智慧醫療"
     ],
     "url": "https://www.worldhealthexpo.com/events/healthcare/kualalumpur/",
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "checkMode": "auto"
   },
   {
     "id": "whx-nairobi",
@@ -370,7 +392,8 @@
       "智慧醫療"
     ],
     "url": "https://www.worldhealthexpo.com/events/healthcare/nairobi/",
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "checkMode": "auto"
   },
   {
     "id": "whx-johannesburg",
@@ -385,7 +408,8 @@
       "智慧醫療"
     ],
     "url": "https://www.worldhealthexpo.com/events/healthcare/johannesburg/",
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "checkMode": "auto"
   },
   {
     "id": "abilities-la",
@@ -401,7 +425,8 @@
       "輔具"
     ],
     "url": "https://www.abilities.com/los-angeles",
-    "checked": "2026-12-07"
+    "checked": "2026-12-07",
+    "checkMode": "manual"
   },
   {
     "id": "abilities-ny",
@@ -416,7 +441,8 @@
       "輔具"
     ],
     "url": "https://www.abilities.com/new-york/show-info",
-    "checked": "2026-12-07"
+    "checked": "2026-12-07",
+    "checkMode": "manual"
   },
   {
     "id": "abilities-chicago",
@@ -431,7 +457,8 @@
       "輔具"
     ],
     "url": "https://www.abilities.com/chicago/show-info",
-    "checked": "2026-12-07"
+    "checked": "2026-12-07",
+    "checkMode": "manual"
   },
   {
     "id": "abilities-houston",
@@ -446,7 +473,8 @@
       "輔具"
     ],
     "url": "https://www.abilities.com/houston",
-    "checked": "2026-12-07"
+    "checked": "2026-12-07",
+    "checkMode": "manual"
   },
   {
     "id": "abilities-phoenix",
@@ -469,7 +497,8 @@
       "11:00",
       "16:00"
     ],
-    "checked": "2026-12-07"
+    "checked": "2026-12-07",
+    "checkMode": "manual"
   },
   {
     "id": "abilities-orlando",
@@ -484,7 +513,8 @@
       "輔具"
     ],
     "url": "https://www.abilities.com/orlando",
-    "checked": "2026-12-07"
+    "checked": "2026-12-07",
+    "checkMode": "manual"
   },
   {
     "id": "care-japan",
@@ -505,7 +535,8 @@
       "10:00",
       "17:00"
     ],
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "checkMode": "auto"
   },
   {
     "id": "smart-kaohsiung",
@@ -522,7 +553,8 @@
       "智慧醫療"
     ],
     "url": "https://smartcity.org.tw/vendor.php?k=ks",
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "checkMode": "auto"
   },
   {
     "id": "medical-thailand",
@@ -545,7 +577,8 @@
       "10:00",
       "17:00"
     ],
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "checkMode": "auto"
   },
   {
     "id": "care-birmingham",
@@ -569,7 +602,8 @@
       "10:00",
       "16:00"
     ],
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "checkMode": "auto"
   },
   {
     "id": "himss",
@@ -586,7 +620,8 @@
       "智慧醫療"
     ],
     "url": "https://www.himssconference.com/",
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "checkMode": "auto"
   },
   {
     "id": "atlife",
@@ -611,7 +646,8 @@
       "17:00"
     ],
     "url": "https://www.chanchao.com.tw/ATLife/",
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "checkMode": "auto"
   },
   {
     "id": "rehacare",
@@ -636,6 +672,58 @@
       "17:00"
     ],
     "url": "https://www.rehacare.com/en/At_a_glance",
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "checkMode": "auto"
+  },
+  {
+    "id": "ata-nexus",
+    "name": "ATA NEXUS 2027",
+    "start": "2027-06-14",
+    "end": "2027-06-16",
+    "continent": "美洲",
+    "country": "美國",
+    "city": "奧蘭多",
+    "venue": "Hyatt Regency Grand Cypress",
+    "url": "https://ata-nexus.org/",
+    "topics": [
+      "遠距醫療",
+      "智慧醫療"
+    ],
+    "checked": "2026-12-17",
+    "checkMode": "manual"
+  },
+  {
+    "id": "digital-health-show",
+    "name": "Digital Health Show 2027",
+    "start": "2027-03-17",
+    "end": "2027-03-18",
+    "continent": "非洲",
+    "country": "南非",
+    "city": "約翰尼斯堡",
+    "venue": "Sandton Convention Centre",
+    "url": "https://digitalhealthshow.com/",
+    "topics": [
+      "遠距醫療",
+      "智慧醫療"
+    ],
+    "checked": "2026-12-17",
+    "checkMode": "manual"
+  },
+  {
+    "id": "digital-health-rewired",
+    "name": "Digital Health Rewired 2027",
+    "start": "2027-03-16",
+    "end": "2027-03-17",
+    "continent": "歐洲",
+    "country": "英國",
+    "city": "伯明翰",
+    "venue": "NEC Birmingham, Hall 2",
+    "url": "https://digitalhealthrewired.com/blogs/registration-opens-digital-health-rewired-2027",
+    "topics": [
+      "遠距醫療",
+      "智慧醫療"
+    ],
+    "checked": "2026-12-17",
+    "checkMode": "manual"
   }
 ]

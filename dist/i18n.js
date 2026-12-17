@@ -1,4 +1,7 @@
 const exhibitionOverviews = {
+  "ata-nexus": ["美國遠距醫療協會主辦，聚焦虛擬照護服務與遠距醫療的實務，設有解決方案供應商展示。","The American Telemedicine Association’s event focuses on virtual care delivery and features solution providers."],
+  "digital-health-show": ["南非數位醫療展，涵蓋遠距醫療、連網照護、醫療資料與穿戴裝置，結合展覽與專業議程。","A South African exhibition and conference covering telemedicine, connected care, healthcare data and wearables."],
+  "digital-health-rewired": ["英國數位健康會議暨展覽，包含居家及社區照護議程，並有遠端監測業者參展。","A UK digital health conference and exhibition covering care closer to home, with remote monitoring providers on the exhibition floor."],
   "atlife": ["聚焦輔具與長期照護，涵蓋移動、復健、生活輔具和智慧照護。適合想了解居家照護設備與無障礙生活方案的人。","A trade show for assistive technology and long-term care, with a focus on mobility, rehabilitation, daily living aids and smart care."],
   "medical-taiwan": ["以醫療器材、智慧醫療和全齡照護為主軸，涵蓋醫院設備、在宅醫療和健康科技。","A healthcare trade show covering medical devices, smart healthcare, hospital equipment and home care."],
   "healthy-aging": ["聚焦高齡健康與銀髮生活，涵蓋健康管理、照護服務及科技應用。","An expo on healthy aging, with health management, care services and technology for older adults."],

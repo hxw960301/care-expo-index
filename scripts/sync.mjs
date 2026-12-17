@@ -91,9 +91,12 @@ export const adapters = {
     return {start:iso(year[1],months.indexOf(range[1])+1,range[2]),end:iso(year[1],months.indexOf(range[3])+1,range[4])};
   }
 };
+export const checkMode = id => Object.hasOwn(adapters,id) || Object.hasOwn(calendarTitles,id) || Object.hasOwn(atsaCities,id) ? 'auto' : 'manual';
+
 async function sync() {
   const events = JSON.parse(await readFile(file,'utf8'));
-  const checked = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());
+  const now = new Date();
+  const checked = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(now);
   const sources = new Map();
   async function sourceText(url) {
     if (!sources.has(url)) sources.set(url,(async () => {
@@ -103,12 +106,12 @@ async function sync() {
     })());
     return sources.get(url);
   }
-  const refreshable = events.filter(event => adapters[event.id] || calendarTitles[event.id] || atsaCities[event.id]);
+  const refreshable = events.filter(event => checkMode(event.id) === 'auto');
   const results = await Promise.allSettled(refreshable.map(async event => {
     const calendar = calendarTitles[event.id] ? whxCalendar : atsaCities[event.id] ? atsaCalendar : null;
     const values = (calendar ? calendarDates : adapters[event.id])(await sourceText(calendar || event.url),event);
     if (values.start > values.end || values.hours?.[0] >= values.hours?.[1] || values.last?.[0] >= values.last?.[1]) throw new Error('Invalid date or hours');
-    return {...event,...values,checked};
+    return {...event,...values,checked,checkedAt:now.toISOString()};
   }));
   const updates = new Map();
   results.forEach((result,i) => {
@@ -116,7 +119,7 @@ async function sync() {
     else console.warn(refreshable[i].id+': '+result.reason.message);
   });
   if (!updates.size) throw new Error('All sources failed; preserved previous data.');
-  const updated = events.map(event => updates.get(event.id)||event);
+  const updated = events.map(event => ({...(updates.get(event.id)||event),checkMode:checkMode(event.id)}));
   await writeFile(file,JSON.stringify(updated,null,2)+'\n');
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await sync();
